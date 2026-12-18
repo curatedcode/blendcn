@@ -6,14 +6,12 @@ import { nitro } from "nitro/vite";
 import { visualizer } from "rollup-plugin-visualizer";
 import { defineConfig, type PluginOption } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
-import tsConfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
 	server: {
 		port: 3000,
 	},
 	plugins: [
-		tsConfigPaths({ projects: ["./tsconfig.json"] }),
 		tailwindcss(),
 		devtools(),
 		VitePWA({
@@ -112,9 +110,9 @@ export default defineConfig({
 	],
 	nitro: {
 		preset: "aws-amplify",
-		externals: {
-			inline: ["decimal.js-light"],
-		},
 		compressPublicAssets: true,
 	},
+	resolve: {
+		tsconfigPaths: true
+	}
 });
