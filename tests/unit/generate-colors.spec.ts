@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { generateColors } from "~/lib/colors/generate-colors";
+import { generateColors } from "#/lib/colors/generate-colors";
 
 describe("generateColors fn output", () => {
 	test("outputs correct color values for light theme", () => {

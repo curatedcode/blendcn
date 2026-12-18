@@ -1,6 +1,6 @@
-import { useColorContext } from "~/components/color-context";
-import { ColorTextField } from "~/components/color-field/color-text-field";
-import { Label } from "~/components/ui/label";
+import { useColorContext } from "#/components/color-context";
+import { ColorTextField } from "#/components/color-field/color-text-field";
+import { Label } from "#/components/ui/label";
 
 export function ColorPickerSection() {
 	const {

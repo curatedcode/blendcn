@@ -5,14 +5,14 @@ import {
 	ShareIcon,
 	Trash2Icon,
 } from "lucide-react";
-import type { Project } from "~/components/demo-app/demo-data";
+import type { Project } from "#/components/demo-app/demo-data";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from "~/components/ui/dropdown-menu";
+} from "#/components/ui/dropdown-menu";
 import {
 	SidebarGroup,
 	SidebarGroupLabel,
@@ -21,7 +21,7 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 	useSidebar,
-} from "~/components/ui/sidebar";
+} from "#/components/ui/sidebar";
 
 export function NavProjects({ projects }: { projects: Project[] }) {
 	const { isMobile } = useSidebar();

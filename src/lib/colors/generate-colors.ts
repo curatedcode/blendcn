@@ -10,7 +10,7 @@ import {
 	radixGrayScaleNames,
 	radixScaleColors,
 	radixScaleNames,
-} from "~/lib/colors/types";
+} from "#/lib/colors/types";
 
 const lightColors = Object.fromEntries(
 	radixScaleNames.map((scaleName) => [

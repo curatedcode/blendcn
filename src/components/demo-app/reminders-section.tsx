@@ -6,9 +6,9 @@ import {
 	AccordionContent,
 	AccordionItem,
 	AccordionTrigger,
-} from "~/components/ui/accordion";
-import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
-import { cn } from "~/lib/utils";
+} from "#/components/ui/accordion";
+import { Card, CardContent, CardHeader, CardTitle } from "#/components/ui/card";
+import { cn } from "#/lib/utils";
 
 type Reminder = {
 	id: number;

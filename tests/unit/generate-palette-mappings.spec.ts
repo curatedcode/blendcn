@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { generatePaletteMappings } from "~/lib/colors/generate-palette-mappings";
+import { generatePaletteMappings } from "#/lib/colors/generate-palette-mappings";
 
 describe("generatePaletteMappings fn output", () => {
 	test("outputs correct mappings", () => {

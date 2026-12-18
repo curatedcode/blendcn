@@ -1,5 +1,5 @@
-import type { GeneratedColors } from "~/components/color-context";
-import type { colorMappings } from "~/components/color-field/types";
+import type { GeneratedColors } from "#/components/color-context";
+import type { colorMappings } from "#/components/color-field/types";
 
 type OutputColors = { [K in keyof typeof colorMappings]: string };
 

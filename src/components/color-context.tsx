@@ -1,8 +1,8 @@
 import * as React from "react";
-import { useTheme } from "~/components/theme-provider";
-import { useSessionStorage } from "~/hooks/use-session-storage";
-import { generateColors } from "~/lib/colors/generate-colors";
-import { generatePaletteMappings } from "~/lib/colors/generate-palette-mappings";
+import { useTheme } from "#/components/theme-provider";
+import { useSessionStorage } from "#/hooks/use-session-storage";
+import { generateColors } from "#/lib/colors/generate-colors";
+import { generatePaletteMappings } from "#/lib/colors/generate-palette-mappings";
 
 type ColorContextType = {
 	result: ReturnType<typeof generateColors>;

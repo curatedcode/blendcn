@@ -1,9 +1,9 @@
 import Color from "colorjs.io";
-import type { useColorContext } from "~/components/color-context";
+import type { useColorContext } from "#/components/color-context";
 import {
 	scrollbarCssVariables,
 	shadcnCssVariables,
-} from "~/components/color-field/types";
+} from "#/components/color-field/types";
 
 type TabIndentationType = {
 	type: "tab";

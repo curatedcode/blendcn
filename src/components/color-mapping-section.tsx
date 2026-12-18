@@ -1,11 +1,11 @@
 import * as React from "react";
-import { ColorMapField } from "~/components/color-field/color-map-field";
-import { formatCssVariable } from "~/components/color-field/helpers";
-import { allCssVariables } from "~/components/color-field/types";
-import { Label } from "~/components/ui/label";
-import { Separator } from "~/components/ui/separator";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
-import { cn } from "~/lib/utils";
+import { ColorMapField } from "#/components/color-field/color-map-field";
+import { formatCssVariable } from "#/components/color-field/helpers";
+import { allCssVariables } from "#/components/color-field/types";
+import { Label } from "#/components/ui/label";
+import { Separator } from "#/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "#/components/ui/tabs";
+import { cn } from "#/lib/utils";
 
 const _radiusArr = ["radius"] as const;
 

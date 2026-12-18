@@ -4,7 +4,7 @@ import type * as React from "react";
 import {
 	formatForColorPicker,
 	toShortFormat,
-} from "~/components/color-field/helpers";
+} from "#/components/color-field/helpers";
 
 export type ColorPickerProps = {
 	value?: string;

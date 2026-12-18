@@ -2,17 +2,17 @@ import dayjs from "dayjs";
 import relativeTimePlugin from "dayjs/plugin/relativeTime";
 import { CalendarDaysIcon } from "lucide-react";
 import * as React from "react";
-import { GoogleMeetIcon } from "~/components/icons/GoogleMeetIcon";
-import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar";
-import { Badge } from "~/components/ui/badge";
-import { Button } from "~/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
+import { GoogleMeetIcon } from "#/components/icons/GoogleMeetIcon";
+import { Avatar, AvatarFallback, AvatarImage } from "#/components/ui/avatar";
+import { Badge } from "#/components/ui/badge";
+import { Button } from "#/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "#/components/ui/card";
 import {
 	HoverCard,
 	HoverCardContent,
 	HoverCardTrigger,
-} from "~/components/ui/hover-card";
-import { cn } from "~/lib/utils";
+} from "#/components/ui/hover-card";
+import { cn } from "#/lib/utils";
 
 dayjs.extend(relativeTimePlugin);
 
