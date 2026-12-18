@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.6/schema.json",
 	"vcs": {
 		"enabled": false,
 		"clientKind": "git",
@@ -22,17 +22,24 @@
 			"!.tanstack",
 			"!dist",
 			"!.amplify-hosting",
-			"!stats.html"
+			"!stats.html",
+			"!public/assets/icons",
+			"!public/favicon.svg"
 		]
 	},
 	"formatter": {
 		"enabled": true,
 		"indentStyle": "tab"
 	},
+	"tailwind": {
+		"stylesheet": "src/styles/globals.css",
+		"attributes": ["class", "className", "tw"],
+		"mergeFunctions": ["clsx", "cn", "tw"],
+		"variantFunctions": ["cva"]
+	},
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true,
 			"correctness": {
 				"noUnusedImports": "error",
 				"noUnusedVariables": {
@@ -45,13 +52,7 @@
 				"useUniqueElementIds": "off"
 			},
 			"nursery": {
-				"useSortedClasses": {
-					"level": "warn",
-					"fix": "safe",
-					"options": {
-						"functions": ["clsx", "cva", "cn"]
-					}
-				}
+				"useTailwindSortedClasses": "info"
 			}
 		}
 	},
