@@ -113,7 +113,6 @@ export function ThemeProvider({
 		[theme, resolvedTheme, storageKey],
 	);
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: Sync with localStorage after mount
 	React.useEffect(() => {
 		const stored = localStorage.getItem(storageKey) as Theme;
 		if (stored && stored !== theme) {

@@ -322,7 +322,6 @@ function RootLayout() {
 				<HeadContent />
 				<script
 					type="application/ld+json"
-					// biome-ignore lint/security/noDangerouslySetInnerHtml: Only way to create this without a warning.
 					dangerouslySetInnerHTML={{
 						__html: JSON.stringify({
 							"@context": "https://schema.org",

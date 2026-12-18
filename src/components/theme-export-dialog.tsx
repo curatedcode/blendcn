@@ -151,7 +151,7 @@ export function ThemeExportDialog() {
 							className="flex flex-col gap-6"
 						>
 							<div className="flex flex-col gap-3">
-								<h2 className="font-medium text-base">Theme Behavior</h2>
+								<h2 className="text-base font-medium">Theme Behavior</h2>
 								<div className="ml-0.75 flex flex-col gap-3 border-l py-1 pl-2">
 									<FormField
 										control={form.control}
@@ -273,7 +273,7 @@ export function ThemeExportDialog() {
 								</div>
 							</div>
 							<div className="flex flex-col gap-3">
-								<h2 className="font-medium text-base">Color Output</h2>
+								<h2 className="text-base font-medium">Color Output</h2>
 								<div className="ml-0.75 flex flex-col gap-3 border-l py-1 pl-2">
 									<FormField
 										control={form.control}
@@ -322,7 +322,7 @@ export function ThemeExportDialog() {
 								</div>
 							</div>
 							<div className="flex flex-col gap-3">
-								<h2 className="font-medium text-base">Formatting</h2>
+								<h2 className="text-base font-medium">Formatting</h2>
 								<div className="ml-0.75 flex flex-col gap-3 border-l py-1 pl-2">
 									<FormField
 										control={form.control}
@@ -407,7 +407,7 @@ export function ThemeExportDialog() {
 							<Button
 								onClick={() => copyToClipboard(cssOutput)}
 								size="sm"
-								className="absolute top-2.5 right-2.5 h-6 w-fit rounded bg-zinc-200 px-2 py-1 text-black text-xs hover:bg-zinc-300 dark:bg-black dark:text-white dark:hover:bg-zinc-800"
+								className="absolute top-2.5 right-2.5 h-6 w-fit rounded bg-zinc-200 px-2 py-1 text-xs text-black hover:bg-zinc-300 dark:bg-black dark:text-white dark:hover:bg-zinc-800"
 							>
 								{isCopied ? (
 									<>

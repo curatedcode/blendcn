@@ -67,7 +67,7 @@ export const CustomSwatch = ({
 					event.preventDefault();
 					contentRef.current?.focus();
 				}}
-				className="max-h-[calc(100%-2rem)] overflow-y-auto overflow-x-hidden px-2 pt-7.5 sm:px-6 sm:pt-6"
+				className="max-h-[calc(100%-2rem)] overflow-x-hidden overflow-y-auto px-2 pt-7.5 sm:px-6 sm:pt-6"
 			>
 				<DialogHeader className="sr-only">
 					<DialogTitle>
@@ -82,7 +82,7 @@ export const CustomSwatch = ({
 						className="h-60 w-full border"
 						style={{ backgroundColor: cssVariable }}
 					/>
-					<h3 className="mt-4 mb-3.5 font-semibold text-base">
+					<h3 className="mt-4 mb-3.5 text-base font-semibold">
 						{friendlyColorName}
 					</h3>
 					<div className="flex flex-col gap-1.5">
@@ -155,11 +155,11 @@ export const CustomSwatch = ({
 									</PopoverContent>
 								</Popover>
 							</div>
-							<CopyButton className="-mt-1 md:-mt-0">{alphaColor}</CopyButton>
+							<CopyButton className="-mt-1 md:mt-0">{alphaColor}</CopyButton>
 						</div>
 					</div>
 				</div>
-				<DialogClose className="absolute top-2 right-2 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0">
+				<DialogClose className="absolute top-2 right-2 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4">
 					<XIcon />
 					<span className="sr-only">Close</span>
 				</DialogClose>
@@ -221,7 +221,7 @@ const CopyButton = ({
 				<Button
 					variant="ghost"
 					ref={ref}
-					className={cn("w-fit select-auto px-1.5 sm:px-3", className)}
+					className={cn("w-fit px-1.5 select-auto sm:px-3", className)}
 					onClick={(event) => {
 						onClick?.(event);
 						const originalDefaultPrevented = event.defaultPrevented;

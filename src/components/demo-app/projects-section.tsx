@@ -35,7 +35,7 @@ export function ProjectsSection({ className }: { className?: string }) {
 						</div>
 						<div>
 							<span className="text-sm leading-4">{project.title}</span>
-							<div className="flex gap-1.5 text-muted-foreground text-xs md:text-sm">
+							<div className="flex gap-1.5 text-xs text-muted-foreground md:text-sm">
 								<span>
 									{project.tasks.length}{" "}
 									{isPlural(project.tasks.length) ? "tasks" : "task"}

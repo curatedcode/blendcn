@@ -15,7 +15,7 @@ function RouteComponent() {
 						xmlnsXlink="http://www.w3.org/1999/xlink"
 						width={512}
 						height={512}
-						className="fade-in-40 zoom-in-40 spin-in-180 size-24 animate-in duration-500 ease-in motion-reduce:animate-none"
+						className="size-24 animate-in duration-500 ease-in fade-in-40 zoom-in-40 spin-in-180 motion-reduce:animate-none"
 						viewBox="0 0 512 512"
 					>
 						<title>BlendCN Logo</title>
@@ -52,11 +52,11 @@ function RouteComponent() {
 							transform="scale(.5)"
 						/>
 					</svg>
-					<h1 className="font-bold text-xl tracking-wide sm:text-3xl">
+					<h1 className="text-xl font-bold tracking-wide sm:text-3xl">
 						Offline - No internet
 					</h1>
 				</div>
-				<p className="mx-auto mb-8 max-w-prose text-pretty text-base text-muted-foreground">
+				<p className="mx-auto mb-8 max-w-prose text-base text-pretty text-muted-foreground">
 					You are not connected to the internet. Please connect and try again.
 				</p>
 				<Button asChild variant={"link"} className="text-blue-500">

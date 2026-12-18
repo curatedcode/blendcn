@@ -281,7 +281,7 @@ export function TasksSection({ className }: { className?: string }) {
 													>
 														<SelectTrigger
 															id="tasks-input-task-priority"
-															className="w-[180px]"
+															className="w-45"
 															aria-invalid={isInvalid}
 														>
 															<SelectValue placeholder="Select a priority" />
@@ -322,7 +322,7 @@ export function TasksSection({ className }: { className?: string }) {
 													>
 														<SelectTrigger
 															id="tasks-input-task-stage"
-															className="w-[180px]"
+															className="w-45"
 															aria-invalid={isInvalid}
 														>
 															<SelectValue placeholder="Select a stage" />
@@ -434,7 +434,7 @@ function TaskAccordionItem({
 		<AccordionItem value={value}>
 			<AccordionTrigger
 				as="h2"
-				className="flex items-center gap-1.5 text-sm hover:[text-decoration-line:none]!"
+				className="flex items-center gap-1.5 text-sm hover:no-underline!"
 			>
 				<div className="flex items-center gap-1.5">
 					<span
@@ -443,7 +443,7 @@ function TaskAccordionItem({
 					>
 						{title}
 					</span>
-					<div className="flex items-center gap-1.5 text-muted-foreground text-xs">
+					<div className="flex items-center gap-1.5 text-xs text-muted-foreground">
 						<span>&bull;</span>
 						<span>
 							{tasks.length} {isPlural(tasks.length) ? "tasks" : "task"}
@@ -460,7 +460,7 @@ function TaskAccordionItem({
 							<TableHead className="text-right">Due</TableHead>
 							<TableHead
 								data-empty={tasks.length ? undefined : true}
-								className="data-empty:px-0 data-empty:pl-[11px]"
+								className="data-empty:px-0 data-empty:pl-2.75"
 							>
 								<span className="sr-only">Actions</span>
 							</TableHead>
@@ -606,7 +606,7 @@ function DatePicker({ value, onChange, ...props }: DatePickerProps) {
 				<PopoverTrigger asChild>
 					<Button
 						variant="ghost"
-						className="-translate-y-1/2 absolute top-1/2 right-2 size-6"
+						className="absolute top-1/2 right-2 size-6 -translate-y-1/2"
 					>
 						<CalendarIcon className="size-3.5" />
 						<span className="sr-only">Select date</span>

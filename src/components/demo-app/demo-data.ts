@@ -404,6 +404,8 @@ export const demoGoals = [
 	},
 ];
 
+export type DemoProject = (typeof demoProjects)[number];
+
 export const demoProjects = [
 	{
 		id: 1,

@@ -12,7 +12,7 @@ import { cn } from "#/lib/utils";
 
 export function EmptySection({ className }: { className?: string }) {
 	return (
-		<Empty className={cn("max-h-[500px] border shadow-sm", className)}>
+		<Empty className={cn("max-h-125 border shadow-sm", className)}>
 			<EmptyHeader>
 				<EmptyMedia variant="icon">
 					<CloudIcon className="size-8 text-primary" />

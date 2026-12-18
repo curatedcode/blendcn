@@ -1,13 +1,16 @@
 # BlendCN
+
 A semantic theme builder for shadcn/ui. BlendCN helps you generate, map, and preview design tokens. You can choose directly from color steps (based on Radix custom colors) or create your own palette.
 
 # Features
+
 - Token Mapping – Assign color steps or custom values to shadcn/ui tokens
 - Live Component Previews – Instantly see how your theme affects all of the shadcn/ui elements
 - Palette Ramp Visualizer – Scan and compare color steps across semantic roles
 - Export-Ready Tokens – Generate css variables for shadcn/ui
 
 # Component Showcase
+
 - Forms – Inputs, selects, sliders, switches
 - Feedback – Alerts, toasts, skeletons
 - Navigation – Tabs, breadcrumbs, sidebar
@@ -17,30 +20,35 @@ A semantic theme builder for shadcn/ui. BlendCN helps you generate, map, and pre
 - Layout – Carousels, resizable panels, cards
 
 # Contributing
+
 Thanks for your interest in contributing! Improvements, fixes, and new features that make the system more robust and user-friendly are always welcome.
 
 ## Getting started
+
 1. Clone it locally
-	```bash
+   `bash
 	git clone git@github.com:curatedcode/blendcn.git
-	```
+	`
 2. Install dependencies
+
    ```bash
    pnpm install
    ```
 3. Start dev server
-	```bash
+   `bash
 	pnpm dev
-	```
+	`
 
 Running tests
-``` bash
+
+```bash
 pnpm test
 pnpm test:unit # only unit tests
 pnpm test:e2e  # only e2e tests
 ```
 
 Linting files (we use biome)
+
 ```bash
 pnpm check       	# checks for errors
 pnpm check:write 	# check and fix errors
