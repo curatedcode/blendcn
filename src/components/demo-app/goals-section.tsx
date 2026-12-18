@@ -19,10 +19,10 @@ export function GoalsSection({ className }: { className?: string }) {
 						className="flex justify-between gap-3 md:items-center"
 					>
 						<div className="space-y-1">
-							<span className="block font-semibold text-sm leading-4 md:text-base md:leading-normal">
+							<span className="block text-sm leading-4 font-semibold md:text-base md:leading-normal">
 								{goal.title}
 							</span>
-							<div className="flex items-center gap-1.5 text-muted-foreground text-xs *:leading-4 md:text-sm">
+							<div className="flex items-center gap-1.5 text-xs text-muted-foreground *:leading-4 md:text-sm">
 								<span>{goal.project.title}</span>
 								<span>&bull;</span>
 								<span>My Projects</span>
@@ -36,7 +36,7 @@ export function GoalsSection({ className }: { className?: string }) {
 								style={{ "--primary": goal.project.color } as any}
 								aria-label={`Goal completion`}
 							/>
-							<span className="font-medium text-sm">{goal.completion}%</span>
+							<span className="text-sm font-medium">{goal.completion}%</span>
 						</div>
 					</div>
 				))}

@@ -9,12 +9,12 @@ export function DefaultErrorComponent({ error }: ErrorComponentProps) {
 		<div className="relative flex min-h-screen items-center justify-center px-6 py-16 sm:px-8">
 			<section className="relative z-10 mx-auto w-full max-w-xl text-center">
 				<div className="mx-auto mb-6 flex w-fit flex-col items-center gap-3 sm:flex-row sm:gap-6">
-					<Logo className="fade-in-40 zoom-in-40 spin-in-180 size-24 animate-in duration-500 ease-in motion-reduce:animate-none" />
-					<h1 className="font-bold text-xl tracking-wide sm:text-3xl">
+					<Logo className="size-24 animate-in duration-500 ease-in fade-in-40 zoom-in-40 spin-in-180 motion-reduce:animate-none" />
+					<h1 className="text-xl font-bold tracking-wide sm:text-3xl">
 						Unexpected error
 					</h1>
 				</div>
-				<p className="mx-auto mb-4 max-w-prose text-pretty text-base text-muted-foreground">
+				<p className="mx-auto mb-4 max-w-prose text-base text-pretty text-muted-foreground">
 					An error occurred while loading this page.
 				</p>
 				<div className="flex flex-col items-center gap-2">

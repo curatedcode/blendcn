@@ -165,7 +165,6 @@ export function useSessionStorage<T>(
 		window.dispatchEvent(new StorageEvent("session-storage", { key }));
 	});
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: only want to react to key update
 	React.useEffect(() => {
 		setStoredValue(readValue());
 	}, [key]);

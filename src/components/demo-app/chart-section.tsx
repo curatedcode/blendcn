@@ -69,7 +69,7 @@ export function ChartSection({ className }: { className?: string }) {
 					onValueChange={(v) => setTimeRange(v as typeof timeRange)}
 				>
 					<SelectTrigger
-						className="hidden w-[160px] rounded-lg sm:ml-auto sm:flex"
+						className="hidden w-40 rounded-lg sm:ml-auto sm:flex"
 						aria-label="Select a value"
 					>
 						<SelectValue placeholder="Last 3 months" />
@@ -102,7 +102,7 @@ export function ChartSection({ className }: { className?: string }) {
 							color: "var(--chart-2)",
 						},
 					}}
-					className="aspect-auto h-[250px] w-full"
+					className="aspect-auto h-62.5 w-full"
 				>
 					<AreaChart data={filteredData}>
 						<defs>

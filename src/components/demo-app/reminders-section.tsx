@@ -95,7 +95,7 @@ function ReminderAccordionItem({
 
 	return (
 		<AccordionItem value={value}>
-			<AccordionTrigger className="flex items-center gap-1.5 text-sm hover:[text-decoration-line:none]!">
+			<AccordionTrigger className="flex items-center gap-1.5 text-sm hover:no-underline!">
 				<div className="flex items-center gap-1.5">
 					<span
 						className={cn(
@@ -105,7 +105,7 @@ function ReminderAccordionItem({
 					>
 						{title}
 					</span>
-					<div className="flex items-center gap-1.5 text-muted-foreground text-xs">
+					<div className="flex items-center gap-1.5 text-xs text-muted-foreground">
 						<span>&bull;</span>
 						<span>
 							{reminders.length}{" "}
@@ -122,7 +122,7 @@ function ReminderAccordionItem({
 						))}
 					</ul>
 				) : (
-					<span className="block py-1 text-center text-muted-foreground text-sm">
+					<span className="block py-1 text-center text-sm text-muted-foreground">
 						No reminders to show...
 					</span>
 				)}

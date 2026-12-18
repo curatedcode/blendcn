@@ -5,7 +5,6 @@ import {
 	ShareIcon,
 	Trash2Icon,
 } from "lucide-react";
-import type { Project } from "#/components/demo-app/demo-data";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -23,7 +22,11 @@ import {
 	useSidebar,
 } from "#/components/ui/sidebar";
 
-export function NavProjects({ projects }: { projects: Project[] }) {
+export function NavProjects({
+	projects,
+}: {
+	projects: { id: number; title: string; color: string }[];
+}) {
 	const { isMobile } = useSidebar();
 
 	return (

@@ -161,10 +161,10 @@ export function WorkspaceSettingsSection({
 									<Input
 										id="workspace-settings-input-name"
 										placeholder="Acme Team"
-										className="max-w-[350px]! placeholder:text-sm"
+										className="max-w-87.5! placeholder:text-sm"
 									/>
 								</Field>
-								<Field className="max-w-[350px]!">
+								<Field className="max-w-87.5!">
 									<FieldLabel htmlFor="workspace-settings-input-url">
 										Workspace URL
 									</FieldLabel>
@@ -180,7 +180,7 @@ export function WorkspaceSettingsSection({
 									</InputGroup>
 								</Field>
 								<DescriptionTextareaField />
-								<Field className="max-w-[350px]!">
+								<Field className="max-w-87.5!">
 									<FieldLabel htmlFor="workspace-settings-input-locale">
 										Locale
 									</FieldLabel>
@@ -338,7 +338,7 @@ export function WorkspaceSettingsSection({
 									<FieldLabel htmlFor="workspace-settings-input-invite-via-email">
 										Invite via Email
 									</FieldLabel>
-									<InputGroup className="max-w-[350px]!">
+									<InputGroup className="max-w-87.5!">
 										<InputGroupInput
 											placeholder="name@example.com"
 											id="workspace-settings-input-invite-via-email"
@@ -412,7 +412,7 @@ export function WorkspaceSettingsSection({
 											{data.apiKeys.map((key) => (
 												<li key={key}>
 													<ButtonGroup>
-														<span className="inline-flex h-9 w-42 items-center justify-center overflow-hidden rounded-md border bg-background px-4 py-2 font-medium text-sm outline-none dark:border-input dark:bg-input/30">
+														<span className="inline-flex h-9 w-42 items-center justify-center overflow-hidden rounded-md border bg-background px-4 py-2 text-sm font-medium outline-none dark:border-input dark:bg-input/30">
 															{key}
 														</span>
 														<Button
@@ -427,7 +427,7 @@ export function WorkspaceSettingsSection({
 											))}
 										</ol>
 									) : (
-										<span className="text-muted-foreground text-sm">
+										<span className="text-sm text-muted-foreground">
 											No API keys...
 										</span>
 									)}
@@ -493,7 +493,7 @@ function ReminderNudgesField() {
 					value={value}
 					onValueChange={setValue}
 				/>
-				<span className="whitespace-nowrap text-sm">{value[0]} min</span>
+				<span className="text-sm whitespace-nowrap">{value[0]} min</span>
 			</div>
 		</Field>
 	);
@@ -519,7 +519,7 @@ function DescriptionTextareaField() {
 					className="placeholder:text-sm"
 				/>
 				<InputGroupAddon align="block-end">
-					<InputGroupText className="text-muted-foreground text-xs">
+					<InputGroupText className="text-xs text-muted-foreground">
 						{charactersLeft} characters left
 					</InputGroupText>
 				</InputGroupAddon>

@@ -1,4 +1,5 @@
 ---
+
 name: 🚀 New feature proposal
 about: Propose a new feature
 title: ""

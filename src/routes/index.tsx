@@ -30,10 +30,10 @@ function RouteComponent() {
 						<div className="mx-auto flex w-fit items-center gap-3.5">
 							<Logo variant="transparent" className="size-22 md:size-24" />
 							<div>
-								<span className="font-semibold text-2xl md:text-3xl">
+								<span className="text-2xl font-semibold md:text-3xl">
 									BlendCN
 								</span>
-								<p className="text-muted-foreground text-sm md:text-base">
+								<p className="text-sm text-muted-foreground md:text-base">
 									Radix-based theme builder <br /> with live shadcn/ui previews.
 								</p>
 							</div>

@@ -76,7 +76,7 @@ export function CalendarSection({ className }: { className?: string }) {
 								data-selected={selectedIndex === index ? true : undefined}
 								data-today={date.isSame(now, "date") ? true : undefined}
 							>
-								<span className="-translate-1/2 absolute top-2 left-1/2 hidden text-primary group-data-today:inline group-data-selected:text-primary-foreground">
+								<span className="absolute top-2 left-1/2 hidden -translate-1/2 text-primary group-data-selected:text-primary-foreground group-data-today:inline">
 									&bull;
 								</span>
 								<span className="text-sm">{date.format("ddd")}</span>
@@ -89,16 +89,16 @@ export function CalendarSection({ className }: { className?: string }) {
 					{eventToShow ? (
 						<div className="h-34 space-y-3 rounded-lg bg-secondary p-4 text-secondary-foreground">
 							<div className="flex items-center gap-1.5">
-								<span className="font-semibold text-sm md:text-base">
+								<span className="text-sm font-semibold md:text-base">
 									{eventToShow.title}
 								</span>
 								{eventToShow.tag && (
-									<Badge className="-mb-[3px] bg-accent text-accent-foreground">
+									<Badge className="-mb-0.75 bg-accent text-accent-foreground">
 										{eventToShow.tag}
 									</Badge>
 								)}
 							</div>
-							<div className="flex items-center gap-1.5 text-muted-foreground text-xs md:text-sm">
+							<div className="flex items-center gap-1.5 text-xs text-muted-foreground md:text-sm">
 								<span>
 									{getRelativeDate(now.subtract(selectedIndex, "day").toDate())}
 								</span>
@@ -131,11 +131,11 @@ export function CalendarSection({ className }: { className?: string }) {
 										<span>Google Meet</span>
 									</a>
 								</Button>
-								<div className="-space-x-2 flex">
+								<div className="flex -space-x-2">
 									{eventToShow.participants.slice(0, 4).map((person) => (
 										<HoverCard key={person.id}>
 											<HoverCardTrigger asChild>
-												<Avatar className="xs:flex hidden border-2 border-background">
+												<Avatar className="hidden border-2 border-background xs:flex">
 													<AvatarImage
 														src={person.avatarUrl}
 														alt={`${person.name.firstName} ${person.name.lastName}`}
@@ -166,11 +166,11 @@ export function CalendarSection({ className }: { className?: string }) {
 											</HoverCardContent>
 										</HoverCard>
 									))}
-									<div className="z-1 flex xs:hidden size-8 cursor-default select-none items-center justify-center rounded-full border-2 border-background bg-primary text-primary-foreground text-xs">
+									<div className="z-1 flex size-8 cursor-default items-center justify-center rounded-full border-2 border-background bg-primary text-xs text-primary-foreground select-none xs:hidden">
 										+{eventToShow.participants.length}
 									</div>
 									{eventToShow.participants.length > 4 && (
-										<div className="z-1 xs:flex hidden size-8 cursor-default select-none items-center justify-center rounded-full border-2 border-background bg-primary text-primary-foreground text-xs">
+										<div className="z-1 hidden size-8 cursor-default items-center justify-center rounded-full border-2 border-background bg-primary text-xs text-primary-foreground select-none xs:flex">
 											+{eventToShow.participants.length - 4}
 										</div>
 									)}

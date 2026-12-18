@@ -210,7 +210,6 @@ export function ColorMapField({ id, cssVariable }: ColorMapFieldProps) {
 		});
 	}
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: Only want to run this when the theme/palette changes
 	React.useEffect(() => {
 		const newColor = getColorFromPalette({
 			variable: defaultSelectValue,
@@ -222,7 +221,6 @@ export function ColorMapField({ id, cssVariable }: ColorMapFieldProps) {
 		setInputValue(toShortFormat(newColor) ?? color.displayColor);
 	}, [theme, paletteStylesObject]);
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: We need to reset the input state when the base colors have changed
 	React.useEffect(() => {
 		setSelectedVar(defaultSelectValue);
 	}, [accentValue, grayValue, bgValue]);
@@ -288,7 +286,7 @@ export function ColorMapField({ id, cssVariable }: ColorMapFieldProps) {
 					value={inputValue}
 					className="w-full bg-background px-9 text-sm placeholder:normal-case"
 				/>
-				<div className="-translate-y-1/2 absolute top-1/2 left-0 flex size-9 items-center pl-2">
+				<div className="absolute top-1/2 left-0 flex size-9 -translate-y-1/2 items-center pl-2">
 					<div className="relative size-6">
 						<input
 							onChange={(event) => {
@@ -317,7 +315,7 @@ export function ColorMapField({ id, cssVariable }: ColorMapFieldProps) {
 							tabIndex={-1}
 							type="color"
 							value={formatForColorPicker(color.rawColor)}
-							className="size-full cursor-pointer opacity-0 [-webkit-tap-highlight-color:_transparent]"
+							className="size-full cursor-pointer opacity-0 [-webkit-tap-highlight-color:transparent]"
 							placeholder="Select color"
 						/>
 						<div
@@ -331,7 +329,7 @@ export function ColorMapField({ id, cssVariable }: ColorMapFieldProps) {
 				<Select onValueChange={handleSelect} value={selectedVar}>
 					<SelectPrimitive.SelectTrigger
 						data-slot="select-trigger"
-						className="-translate-y-1/2 absolute top-1/2 right-0 flex h-9 w-7 items-center pr-2 hover:cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+						className="absolute top-1/2 right-0 flex h-9 w-7 -translate-y-1/2 items-center pr-2 hover:cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
 						title="Presets"
 					>
 						<SelectValue>

@@ -35,7 +35,6 @@ export function useEventCallback<Args extends unknown[], R>(
 		ref.current = fn;
 	}, [fn]);
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: allow us to react to ref change
 	return React.useCallback(
 		(...args: Args) => ref.current?.(...args),
 		[ref],

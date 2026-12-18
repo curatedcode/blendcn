@@ -7,9 +7,8 @@ export function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
 }
 
-export type ExtractSchemaFromForm<T> = T extends UseFormReturn<infer U>
-	? U
-	: never;
+export type ExtractSchemaFromForm<T> =
+	T extends UseFormReturn<infer U> ? U : never;
 
 export function composeRefs<T>(...refs: React.Ref<T>[]): React.RefCallback<T> {
 	return (instance: T) => {

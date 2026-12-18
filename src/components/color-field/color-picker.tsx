@@ -53,7 +53,7 @@ export function ColorPicker({
 				tabIndex={-1}
 				type="color"
 				value={value}
-				className="opacity size-full cursor-pointer [-webkit-tap-highlight-color:_transparent]"
+				className="opacity size-full cursor-pointer [-webkit-tap-highlight-color:transparent]"
 				placeholder="Select color"
 			/>
 			<div

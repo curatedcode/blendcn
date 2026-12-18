@@ -13,7 +13,7 @@ export function ColorPickerSection() {
 	} = useColorContext();
 
 	return (
-		<div className="flex max-w-xl xs:flex-row flex-col gap-3">
+		<div className="flex max-w-xl flex-col gap-3 xs:flex-row">
 			<div className="flex flex-col gap-2">
 				<Label htmlFor="accent" className="ml-1">
 					Accent

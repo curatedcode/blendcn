@@ -68,7 +68,7 @@ export function DemoApp() {
 			<div
 				className={cn(
 					"relative flex w-full flex-1 flex-col bg-sidebar",
-					"md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2 md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl",
+					"md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
 				)}
 			>
 				<div className="flex h-16 shrink-0 flex-col justify-center gap-2 px-2.5 md:px-4">
@@ -92,7 +92,7 @@ export function DemoApp() {
 					</div>
 				</div>
 				<div className="mb-4 pl-3 md:pl-5">
-					<span className="font-medium text-sm">
+					<span className="text-sm font-medium">
 						{dayjs().format("dddd, MMM D")}
 					</span>
 				</div>

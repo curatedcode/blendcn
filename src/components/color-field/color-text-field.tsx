@@ -145,7 +145,7 @@ export function ColorTextField({
 					value={inputValue}
 					className="w-full bg-background pl-9 text-sm placeholder:normal-case"
 				/>
-				<div className="-translate-y-1/2 absolute top-1/2 left-0 flex size-9 items-center pl-2">
+				<div className="absolute top-1/2 left-0 flex size-9 -translate-y-1/2 items-center pl-2">
 					<div className="relative size-6">
 						<input
 							onChange={(event) => {
@@ -172,7 +172,7 @@ export function ColorTextField({
 							tabIndex={-1}
 							type="color"
 							value={formatForColorPicker(color.rawColor)}
-							className="size-full cursor-pointer opacity-0 [-webkit-tap-highlight-color:_transparent]"
+							className="size-full cursor-pointer opacity-0 [-webkit-tap-highlight-color:transparent]"
 							placeholder="Select color"
 						/>
 						<div

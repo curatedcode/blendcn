@@ -52,7 +52,7 @@
 				"useUniqueElementIds": "off"
 			},
 			"nursery": {
-				"useTailwindSortedClasses": "info"
+				"useTailwindSortedClasses": "error"
 			}
 		}
 	},

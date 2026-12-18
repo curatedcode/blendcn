@@ -1,4 +1,5 @@
 ---
+
 name: 🐞 Bug report
 about: Report an issue
 title: ""

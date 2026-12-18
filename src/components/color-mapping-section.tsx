@@ -1,15 +1,11 @@
 import * as React from "react";
 import { ColorMapField } from "#/components/color-field/color-map-field";
 import { formatCssVariable } from "#/components/color-field/helpers";
-import { allCssVariables } from "#/components/color-field/types";
+import type { allCssVariables } from "#/components/color-field/types";
 import { Label } from "#/components/ui/label";
 import { Separator } from "#/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "#/components/ui/tabs";
 import { cn } from "#/lib/utils";
-
-const _radiusArr = ["radius"] as const;
-
-const _variables = [...allCssVariables, ..._radiusArr];
 
 const categories: { title: string; variables: typeof allCssVariables }[] = [
 	{
@@ -76,15 +72,12 @@ export function ColorMappingSection({ className }: { className?: string }) {
 
 	return (
 		<div
-			className={cn(
-				"mb-16 flex w-full max-w-[960px] flex-col gap-3",
-				className,
-			)}
+			className={cn("mb-16 flex w-full max-w-240 flex-col gap-3", className)}
 		>
-			<h1 className="mb-2 text-center font-semibold text-lg">Theme Mappings</h1>
+			<h1 className="mb-2 text-center text-lg font-semibold">Theme Mappings</h1>
 			<Tabs
 				defaultValue="Base"
-				className="flex-row gap-0 rounded-lg border bg-muted md:h-[392px] lg:h-[244px]"
+				className="flex-row gap-0 rounded-lg border bg-muted md:h-98 lg:h-61"
 				value={activeTab}
 				onValueChange={setActiveTab}
 			>
