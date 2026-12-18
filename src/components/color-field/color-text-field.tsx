@@ -6,9 +6,9 @@ import {
 	hasSelection,
 	toCssFormat,
 	toShortFormat,
-} from "~/components/color-field/helpers";
-import { DEFAULT_INPUT_COLOR } from "~/components/color-field/types";
-import { Input } from "~/components/ui/input";
+} from "#/components/color-field/helpers";
+import { DEFAULT_INPUT_COLOR } from "#/components/color-field/types";
+import { Input } from "#/components/ui/input";
 
 type ColorTextFieldProps = {
 	id: string;

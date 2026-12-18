@@ -1,6 +1,6 @@
 import { InfoIcon, XIcon } from "lucide-react";
 import * as React from "react";
-import { Button } from "~/components/ui/button";
+import { Button } from "#/components/ui/button";
 import {
 	Dialog,
 	DialogClose,
@@ -9,20 +9,20 @@ import {
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
-} from "~/components/ui/dialog";
+} from "#/components/ui/dialog";
 import {
 	Popover,
 	PopoverContent,
 	PopoverTrigger,
-} from "~/components/ui/popover";
-import { Separator } from "~/components/ui/separator";
+} from "#/components/ui/popover";
+import { Separator } from "#/components/ui/separator";
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
-} from "~/components/ui/tooltip";
-import { useCopyToClipboard } from "~/hooks/use-copy-to-clipboard";
-import { cn } from "~/lib/utils";
+} from "#/components/ui/tooltip";
+import { useCopyToClipboard } from "#/hooks/use-copy-to-clipboard";
+import { cn } from "#/lib/utils";
 
 const brightColors = ["amber", "yellow", "lime", "mint", "sky"];
 

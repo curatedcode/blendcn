@@ -7,22 +7,22 @@ import {
 	CardDescription,
 	CardHeader,
 	CardTitle,
-} from "~/components/ui/card";
+} from "#/components/ui/card";
 import {
 	ChartContainer,
 	ChartLegend,
 	ChartLegendContent,
 	ChartTooltip,
 	ChartTooltipContent,
-} from "~/components/ui/chart";
+} from "#/components/ui/chart";
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "~/components/ui/select";
-import { cn } from "~/lib/utils";
+} from "#/components/ui/select";
+import { cn } from "#/lib/utils";
 
 export function ChartSection({ className }: { className?: string }) {
 	const [timeRange, setTimeRange] = React.useState<"90d" | "30d" | "7d">("90d");

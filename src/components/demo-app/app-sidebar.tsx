@@ -9,10 +9,10 @@ import {
 	SendIcon,
 } from "lucide-react";
 import type * as React from "react";
-import { NavMain } from "~/components/demo-app/nav-main";
-import { NavProjects } from "~/components/demo-app/nav-projects";
-import { NavSecondary } from "~/components/demo-app/nav-secondary";
-import { NavUser } from "~/components/demo-app/nav-user";
+import { NavMain } from "#/components/demo-app/nav-main";
+import { NavProjects } from "#/components/demo-app/nav-projects";
+import { NavSecondary } from "#/components/demo-app/nav-secondary";
+import { NavUser } from "#/components/demo-app/nav-user";
 import {
 	Sidebar,
 	SidebarContent,
@@ -22,7 +22,7 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 	useSidebar,
-} from "~/components/ui/sidebar";
+} from "#/components/ui/sidebar";
 
 const navData = {
 	main: [

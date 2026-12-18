@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Logo } from "~/components/logo";
-import { Button } from "~/components/ui/button";
+import { Logo } from "#/components/logo";
+import { Button } from "#/components/ui/button";
 
 export function DefaultNotFoundComponent() {
 	return (

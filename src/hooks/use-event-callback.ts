@@ -1,7 +1,7 @@
 /** https://github.com/juliencrn/usehooks-ts/blob/master/packages/usehooks-ts/src/useEventCallback/useEventCallback.ts */
 
 import * as React from "react";
-import { useIsomorphicLayoutEffect } from "~/hooks/use-isomorphic-layout-effect";
+import { useIsomorphicLayoutEffect } from "#/hooks/use-isomorphic-layout-effect";
 
 /**
  * Custom hook that creates a memoized event callback.

@@ -1,7 +1,7 @@
 /** https://github.com/juliencrn/usehooks-ts/blob/master/packages/usehooks-ts/src/useEventListener/useEventListener.ts */
 
 import * as React from "react";
-import { useIsomorphicLayoutEffect } from "~/hooks/use-isomorphic-layout-effect";
+import { useIsomorphicLayoutEffect } from "#/hooks/use-isomorphic-layout-effect";
 
 // MediaQueryList Event based useEventListener interface
 function useEventListener<K extends keyof MediaQueryListEventMap>(

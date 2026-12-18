@@ -17,11 +17,11 @@ import {
 	AlertDialogHeader,
 	AlertDialogTitle,
 	AlertDialogTrigger,
-} from "~/components/ui/alert-dialog";
-import { Button } from "~/components/ui/button";
-import { ButtonGroup } from "~/components/ui/button-group";
-import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
-import { Checkbox } from "~/components/ui/checkbox";
+} from "#/components/ui/alert-dialog";
+import { Button } from "#/components/ui/button";
+import { ButtonGroup } from "#/components/ui/button-group";
+import { Card, CardContent, CardHeader, CardTitle } from "#/components/ui/card";
+import { Checkbox } from "#/components/ui/checkbox";
 import {
 	ContextMenu,
 	ContextMenuContent,
@@ -30,7 +30,7 @@ import {
 	ContextMenuRadioItem,
 	ContextMenuSeparator,
 	ContextMenuTrigger,
-} from "~/components/ui/context-menu";
+} from "#/components/ui/context-menu";
 import {
 	Field,
 	FieldDescription,
@@ -38,8 +38,8 @@ import {
 	FieldLabel,
 	FieldLegend,
 	FieldSet,
-} from "~/components/ui/field";
-import { Input } from "~/components/ui/input";
+} from "#/components/ui/field";
+import { Input } from "#/components/ui/input";
 import {
 	InputGroup,
 	InputGroupAddon,
@@ -47,27 +47,27 @@ import {
 	InputGroupInput,
 	InputGroupText,
 	InputGroupTextarea,
-} from "~/components/ui/input-group";
+} from "#/components/ui/input-group";
 import {
 	InputOTP,
 	InputOTPGroup,
 	InputOTPSeparator,
 	InputOTPSlot,
-} from "~/components/ui/input-otp";
-import { Label } from "~/components/ui/label";
+} from "#/components/ui/input-otp";
+import { Label } from "#/components/ui/label";
 import {
 	NativeSelect,
 	NativeSelectOption,
-} from "~/components/ui/native-select";
-import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group";
-import { Slider } from "~/components/ui/slider";
-import { Switch } from "~/components/ui/switch";
-import { ToggleGroup, ToggleGroupItem } from "~/components/ui/toggle-group";
+} from "#/components/ui/native-select";
+import { RadioGroup, RadioGroupItem } from "#/components/ui/radio-group";
+import { Slider } from "#/components/ui/slider";
+import { Switch } from "#/components/ui/switch";
+import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
-} from "~/components/ui/tooltip";
+} from "#/components/ui/tooltip";
 
 const data = {
 	apiKeys: [

@@ -4,9 +4,9 @@ import * as React from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod/v4";
-import { useColorContext } from "~/components/color-context";
-import { Button } from "~/components/ui/button";
-import { Checkbox } from "~/components/ui/checkbox";
+import { useColorContext } from "#/components/color-context";
+import { Button } from "#/components/ui/button";
+import { Checkbox } from "#/components/ui/checkbox";
 import {
 	Dialog,
 	DialogContent,
@@ -14,7 +14,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
-} from "~/components/ui/dialog";
+} from "#/components/ui/dialog";
 import {
 	Form,
 	FormControl,
@@ -22,21 +22,21 @@ import {
 	FormItem,
 	FormLabel,
 	FormMessage,
-} from "~/components/ui/form";
-import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group";
+} from "#/components/ui/form";
+import { RadioGroup, RadioGroupItem } from "#/components/ui/radio-group";
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "~/components/ui/select";
-import { useCopyToClipboard } from "~/hooks/use-copy-to-clipboard";
+} from "#/components/ui/select";
+import { useCopyToClipboard } from "#/hooks/use-copy-to-clipboard";
 import {
 	generateUserColorsCss,
 	supportedColorFormats,
 	supportedDarkVariants,
-} from "~/lib/colors/generate-user-colors-css";
+} from "#/lib/colors/generate-user-colors-css";
 
 const formSchema = z.object({
 	theme: z.enum(["light", "dark", "both"]).default("both"),

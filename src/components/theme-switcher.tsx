@@ -1,7 +1,7 @@
 import { MoonStarIcon, SunIcon } from "lucide-react";
 import { motion } from "motion/react";
 import * as React from "react";
-import { useTheme } from "~/components/theme-provider";
+import { useTheme } from "#/components/theme-provider";
 
 export function ThemeSwitcher() {
 	const { resolvedTheme, setTheme } = useTheme();

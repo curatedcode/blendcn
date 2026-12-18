@@ -1,17 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import * as React from "react";
-import { ColorContextProvider } from "~/components/color-context";
-import { ColorMappingSection } from "~/components/color-mapping-section";
-import { ColorPickerSection } from "~/components/color-picker-section";
-import { ColorSwatchSection } from "~/components/color-swatch-section";
-import { Logo } from "~/components/logo";
-import { NoiseBackdrop } from "~/components/noise-backdrop";
-import { ThemeExportDialog } from "~/components/theme-export-dialog";
-import { ThemeSwitcher } from "~/components/theme-switcher";
-import { Skeleton } from "~/components/ui/skeleton";
+import { ColorContextProvider } from "#/components/color-context";
+import { ColorMappingSection } from "#/components/color-mapping-section";
+import { ColorPickerSection } from "#/components/color-picker-section";
+import { ColorSwatchSection } from "#/components/color-swatch-section";
+import { Logo } from "#/components/logo";
+import { NoiseBackdrop } from "#/components/noise-backdrop";
+import { ThemeExportDialog } from "#/components/theme-export-dialog";
+import { ThemeSwitcher } from "#/components/theme-switcher";
+import { Skeleton } from "#/components/ui/skeleton";
 
 const DemoApp = React.lazy(() =>
-	import("~/components/demo-app").then((module) => ({
+	import("#/components/demo-app").then((module) => ({
 		default: module.DemoApp,
 	})),
 );

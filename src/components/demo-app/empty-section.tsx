@@ -1,5 +1,5 @@
 import { CloudIcon } from "lucide-react";
-import { Button } from "~/components/ui/button";
+import { Button } from "#/components/ui/button";
 import {
 	Empty,
 	EmptyContent,
@@ -7,8 +7,8 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "~/components/ui/empty";
-import { cn } from "~/lib/utils";
+} from "#/components/ui/empty";
+import { cn } from "#/lib/utils";
 
 export function EmptySection({ className }: { className?: string }) {
 	return (

@@ -2,7 +2,7 @@ import * as SelectPrimitive from "@radix-ui/react-select";
 import Color from "colorjs.io";
 import { BrushIcon, RotateCcwIcon } from "lucide-react";
 import * as React from "react";
-import { useColorContext } from "~/components/color-context";
+import { useColorContext } from "#/components/color-context";
 import {
 	formatCssVariable,
 	formatForColorPicker,
@@ -11,16 +11,16 @@ import {
 	toCssFormat,
 	toShortFormat,
 	updateStylesheet,
-} from "~/components/color-field/helpers";
+} from "#/components/color-field/helpers";
 import {
 	type allCssVariables,
 	colorMappings,
 	DEFAULT_INPUT_COLOR,
 	themeTokens,
-} from "~/components/color-field/types";
-import { useTheme } from "~/components/theme-provider";
-import { Button } from "~/components/ui/button";
-import { Input } from "~/components/ui/input";
+} from "#/components/color-field/types";
+import { useTheme } from "#/components/theme-provider";
+import { Button } from "#/components/ui/button";
+import { Input } from "#/components/ui/input";
 import {
 	Select,
 	SelectContent,
@@ -28,7 +28,7 @@ import {
 	SelectItem,
 	SelectLabel,
 	SelectValue,
-} from "~/components/ui/select";
+} from "#/components/ui/select";
 
 type ColorMapFieldProps = {
 	id: string;

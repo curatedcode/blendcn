@@ -1,5 +1,5 @@
-import { useColorContext } from "~/components/color-context";
-import { CustomSwatch } from "~/components/custom-swatch";
+import { useColorContext } from "#/components/color-context";
+import { CustomSwatch } from "#/components/custom-swatch";
 
 export function ColorSwatchSection() {
 	const { result } = useColorContext();

@@ -1,10 +1,10 @@
 import Color from "colorjs.io";
-import type { useColorContext } from "~/components/color-context";
+import type { useColorContext } from "#/components/color-context";
 import {
 	type colorMappings,
 	DEFAULT_INPUT_COLOR,
 	type themeTokens,
-} from "~/components/color-field/types";
+} from "#/components/color-field/types";
 
 /**
  * Makes sure the color is in full (6) hex code. Input type="color" accepts only that.

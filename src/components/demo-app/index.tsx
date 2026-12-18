@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 import * as React from "react";
-import { demoProjects } from "~/components/demo-app/demo-data";
+import { demoProjects } from "#/components/demo-app/demo-data";
 import {
 	Breadcrumb,
 	BreadcrumbItem,
@@ -8,53 +8,53 @@ import {
 	BreadcrumbList,
 	BreadcrumbPage,
 	BreadcrumbSeparator,
-} from "~/components/ui/breadcrumb";
-import { Separator } from "~/components/ui/separator";
-import { SidebarProvider, SidebarTrigger } from "~/components/ui/sidebar";
-import { cn } from "~/lib/utils";
+} from "#/components/ui/breadcrumb";
+import { Separator } from "#/components/ui/separator";
+import { SidebarProvider, SidebarTrigger } from "#/components/ui/sidebar";
+import { cn } from "#/lib/utils";
 
 const AppSidebar = React.lazy(() =>
-	import("~/components/demo-app/app-sidebar").then((module) => ({
+	import("#/components/demo-app/app-sidebar").then((module) => ({
 		default: module.AppSidebar,
 	})),
 );
 const TasksSection = React.lazy(() =>
-	import("~/components/demo-app/tasks-section").then((module) => ({
+	import("#/components/demo-app/tasks-section").then((module) => ({
 		default: module.TasksSection,
 	})),
 );
 const GoalsSection = React.lazy(() =>
-	import("~/components/demo-app/goals-section").then((module) => ({
+	import("#/components/demo-app/goals-section").then((module) => ({
 		default: module.GoalsSection,
 	})),
 );
 const RemindersSection = React.lazy(() =>
-	import("~/components/demo-app/reminders-section").then((module) => ({
+	import("#/components/demo-app/reminders-section").then((module) => ({
 		default: module.RemindersSection,
 	})),
 );
 const EmptySection = React.lazy(() =>
-	import("~/components/demo-app/empty-section").then((module) => ({
+	import("#/components/demo-app/empty-section").then((module) => ({
 		default: module.EmptySection,
 	})),
 );
 const ProjectsSection = React.lazy(() =>
-	import("~/components/demo-app/projects-section").then((module) => ({
+	import("#/components/demo-app/projects-section").then((module) => ({
 		default: module.ProjectsSection,
 	})),
 );
 const CalendarSection = React.lazy(() =>
-	import("~/components/demo-app/calendar-section").then((module) => ({
+	import("#/components/demo-app/calendar-section").then((module) => ({
 		default: module.CalendarSection,
 	})),
 );
 const ChartSection = React.lazy(() =>
-	import("~/components/demo-app/chart-section").then((module) => ({
+	import("#/components/demo-app/chart-section").then((module) => ({
 		default: module.ChartSection,
 	})),
 );
 const WorkspaceSettingsSection = React.lazy(() =>
-	import("~/components/demo-app/workspace-settings-section").then((module) => ({
+	import("#/components/demo-app/workspace-settings-section").then((module) => ({
 		default: module.WorkspaceSettingsSection,
 	})),
 );
