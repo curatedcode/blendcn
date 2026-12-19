@@ -59,7 +59,7 @@ function RouteComponent() {
 				<p className="mx-auto mb-8 max-w-prose text-base text-pretty text-muted-foreground">
 					You are not connected to the internet. Please connect and try again.
 				</p>
-				<Button asChild variant={"link"} className="text-blue-500">
+				<Button variant={"link"} className="text-blue-500">
 					<Link to="/">Return home</Link>
 				</Button>
 			</section>
