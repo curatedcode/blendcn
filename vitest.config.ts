@@ -1,13 +1,12 @@
 import path from "node:path";
-import { defineConfig } from "vitest/config";
 
-export default defineConfig({
+const src = path.resolve(import.meta.dirname, "./src");
+
+export default {
 	test: {
 		dir: "./tests/unit",
 	},
 	resolve: {
-		alias: {
-			"~": path.resolve(__dirname, "./src"),
-		},
+		alias: { "#": src },
 	},
-});
+};
