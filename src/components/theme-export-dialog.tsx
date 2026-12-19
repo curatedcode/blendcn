@@ -1,12 +1,9 @@
-import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckIcon, ClipboardIcon } from "lucide-react";
 import * as React from "react";
-import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 import { z } from "zod/v4";
+
 import { useColorContext } from "#/components/color-context";
 import { Button } from "#/components/ui/button";
-import { Checkbox } from "#/components/ui/checkbox";
 import {
 	Dialog,
 	DialogContent,
@@ -15,23 +12,10 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "#/components/ui/dialog";
-import {
-	Form,
-	FormControl,
-	FormField,
-	FormItem,
-	FormLabel,
-	FormMessage,
-} from "#/components/ui/form";
-import { RadioGroup, RadioGroupItem } from "#/components/ui/radio-group";
-import {
-	Select,
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from "#/components/ui/select";
+import { FieldGroup } from "#/components/ui/field";
+import { toast } from "#/components/ui/toast";
 import { useCopyToClipboard } from "#/hooks/use-copy-to-clipboard";
+import { useAppForm } from "#/integrations/tanstack-form/form";
 import {
 	generateUserColorsCss,
 	supportedColorFormats,
@@ -39,22 +23,20 @@ import {
 } from "#/lib/colors/generate-user-colors-css";
 
 const formSchema = z.object({
-	theme: z.enum(["light", "dark", "both"]).default("both"),
-	includeSupportsMediaQuery: z.boolean().default(true),
-	includeThemeInlineVariables: z.boolean().default(true),
-	indentation: z
-		.discriminatedUnion("type", [
-			z.object({ type: z.literal("tab") }),
-			z.object({
-				type: z.literal("space"),
-				size: z.enum(["2", "4"]),
-			}),
-		])
-		.default({ type: "tab" }),
+	theme: z.enum(["light", "dark", "both"]),
+	includeSupportsMediaQuery: z.boolean(),
+	includeThemeInlineVariables: z.boolean(),
+	indentation: z.discriminatedUnion("type", [
+		z.object({ type: z.literal("tab") }),
+		z.object({
+			type: z.literal("space"),
+			size: z.enum(["2", "4"]),
+		}),
+	]),
 	darkModeVariant: z.enum(["class", "data-attribute"]),
-	uppercaseHex: z.boolean().default(false),
+	uppercaseHex: z.boolean(),
 	colorFormat: z.enum(["hex", "srgb", "hsl", "oklch"]),
-	includeScrollbarStyling: z.boolean().default(true),
+	includeScrollbarStyling: z.boolean(),
 });
 
 const defaultFormValues: z.infer<typeof formSchema> = {
@@ -85,12 +67,6 @@ export function ThemeExportDialog() {
 		}),
 	);
 
-	const form = useForm({
-		resolver: zodResolver(formSchema),
-		mode: "onBlur",
-		defaultValues: defaultFormValues,
-	});
-
 	const onSubmit = React.useCallback(
 		(values: z.infer<typeof formSchema>) => {
 			try {
@@ -108,31 +84,37 @@ export function ThemeExportDialog() {
 				setCssOutput(cssOutput);
 			} catch (error) {
 				console.error("CSS generation failed:", error);
-				toast.error("Unable to generate CSS. Please try again.");
+				toast.add({
+					type: "error",
+					description: "Unable to generate CSS. Please try again.",
+				});
 			}
 
 			if (values.colorFormat === "oklch" && values.includeSupportsMediaQuery) {
-				toast.info(
-					"Omitting @supports media query because color format is already oklch.",
-				);
+				toast.add({
+					type: "info",
+					description:
+						"Omitting @supports media query because color format is already oklch.",
+				});
 			}
 		},
 		[paletteMappings],
 	);
 
-	React.useEffect(() => {
-		const subscription = form.watch(() => form.handleSubmit(onSubmit)());
-		return () => subscription.unsubscribe();
-	}, [form.watch, form.handleSubmit, onSubmit]);
+	const form = useAppForm({
+		defaultValues: defaultFormValues,
+		validators: { onBlur: formSchema },
+		onSubmit: ({ value }) => onSubmit(value),
+	});
 
 	return (
 		<Dialog
 			onOpenChange={(open) => {
-				if (open) onSubmit(formSchema.parse(form.getValues()));
+				if (open) onSubmit(formSchema.parse(form.state.values));
 			}}
 		>
 			<div className="rounded-md bg-muted">
-				<DialogTrigger asChild>
+				<DialogTrigger>
 					<Button
 						variant={"outline"}
 						className="w-48 bg-background hover:bg-[color-mix(in_oklab,var(--color-background)_96%,#000)] dark:border-input/80 dark:bg-input/30 hover:dark:bg-input/50"
@@ -149,263 +131,112 @@ export function ThemeExportDialog() {
 					</DialogDescription>
 				</DialogHeader>
 				<div className="grid w-full grid-cols-1 gap-3 md:grid-cols-3 md:items-center">
-					<Form {...form}>
-						<form
-							onSubmit={(e) => e.preventDefault()}
-							className="flex flex-col gap-6"
-						>
+					<form
+						onSubmit={(e) => {
+							e.preventDefault();
+							form.handleSubmit();
+						}}
+						className="flex flex-col gap-6"
+					>
+						<FieldGroup className="flex flex-col gap-3">
 							<div className="flex flex-col gap-3">
 								<h2 className="text-base font-medium">Theme Behavior</h2>
 								<div className="ml-0.75 flex flex-col gap-3 border-l py-1 pl-2">
-									<FormField
-										control={form.control}
+									<form.AppField
 										name="theme"
-										render={({ field }) => (
-											<FormItem>
-												<FormLabel>Theme Scope</FormLabel>
-												<FormControl>
-													<RadioGroup
-														onValueChange={field.onChange}
-														defaultValue={field.value}
-														className="flex flex-col"
-													>
-														<FormItem className="flex items-center gap-2">
-															<FormControl>
-																<RadioGroupItem value="light" />
-															</FormControl>
-															<FormLabel className="font-normal">
-																Light
-															</FormLabel>
-														</FormItem>
-														<FormItem className="flex items-center gap-2">
-															<FormControl>
-																<RadioGroupItem value="dark" />
-															</FormControl>
-															<FormLabel className="font-normal">
-																Dark
-															</FormLabel>
-														</FormItem>
-														<FormItem className="flex items-center gap-2">
-															<FormControl>
-																<RadioGroupItem value="both" />
-															</FormControl>
-															<FormLabel className="font-normal">
-																Both
-															</FormLabel>
-														</FormItem>
-													</RadioGroup>
-												</FormControl>
-												<FormMessage />
-											</FormItem>
+										children={(field) => (
+											<field.RadioGroupField
+												label="Theme Scope"
+												items={[
+													{ value: "light", label: "Light" },
+													{ value: "dark", label: "Dark" },
+													{ value: "both", label: "Both" },
+												]}
+											/>
 										)}
 									/>
-									<FormField
-										control={form.control}
+									<form.AppField
 										name="darkModeVariant"
-										render={({ field }) => (
-											<FormItem>
-												<FormLabel>Dark Mode Strategy</FormLabel>
-												<FormControl>
-													<Select
-														onValueChange={field.onChange}
-														defaultValue={field.value}
-													>
-														<SelectTrigger className="w-35">
-															<SelectValue />
-														</SelectTrigger>
-														<SelectContent className="w-35">
-															{supportedDarkVariants.map((v) => (
-																<SelectItem key={v.value} value={v.value}>
-																	{v.label}
-																</SelectItem>
-															))}
-														</SelectContent>
-													</Select>
-												</FormControl>
-												<FormMessage />
-											</FormItem>
+										children={(field) => (
+											<field.SelectField
+												label="Dark Mode Strategy"
+												items={supportedDarkVariants.map((v) => v)}
+												className="w-35"
+											/>
 										)}
 									/>
-									<FormField
-										control={form.control}
+									<form.AppField
 										name="includeSupportsMediaQuery"
-										render={({ field }) => (
-											<FormItem className="flex items-center gap-2">
-												<FormControl>
-													<Checkbox
-														checked={field.value}
-														onCheckedChange={field.onChange}
-													/>
-												</FormControl>
-												<FormLabel>Include Supports Media Query</FormLabel>
-												<FormMessage />
-											</FormItem>
+										children={(field) => (
+											<field.CheckboxField label="Include Supports Media Query" />
 										)}
 									/>
-									<FormField
-										control={form.control}
+									<form.AppField
 										name="includeThemeInlineVariables"
-										render={({ field }) => (
-											<FormItem className="flex items-center gap-2">
-												<FormControl>
-													<Checkbox
-														checked={field.value}
-														onCheckedChange={field.onChange}
-													/>
-												</FormControl>
-												<FormLabel>Include Inline Theme Variables</FormLabel>
-												<FormMessage />
-											</FormItem>
+										children={(field) => (
+											<field.CheckboxField label="Include Inline Theme Variables" />
 										)}
 									/>
-									<FormField
-										control={form.control}
+									<form.AppField
 										name="includeScrollbarStyling"
-										render={({ field }) => (
-											<FormItem className="flex items-center gap-2">
-												<FormControl>
-													<Checkbox
-														checked={field.value}
-														onCheckedChange={field.onChange}
-													/>
-												</FormControl>
-												<FormLabel>Include Scrollbar Styling</FormLabel>
-												<FormMessage />
-											</FormItem>
+										children={(field) => (
+											<field.CheckboxField label="Include Scrollbar Styling" />
 										)}
 									/>
 								</div>
 							</div>
-							<div className="flex flex-col gap-3">
-								<h2 className="text-base font-medium">Color Output</h2>
-								<div className="ml-0.75 flex flex-col gap-3 border-l py-1 pl-2">
-									<FormField
-										control={form.control}
-										name="colorFormat"
-										render={({ field }) => (
-											<FormItem>
-												<FormLabel>Color format</FormLabel>
-												<FormControl>
-													<Select
-														onValueChange={field.onChange}
-														defaultValue={field.value}
-													>
-														<SelectTrigger className="w-35">
-															<SelectValue />
-														</SelectTrigger>
-														<SelectContent className="w-35">
-															{supportedColorFormats.map((v) => (
-																<SelectItem key={v.value} value={v.value}>
-																	{v.label}
-																</SelectItem>
-															))}
-														</SelectContent>
-													</Select>
-												</FormControl>
-												<FormMessage />
-											</FormItem>
-										)}
-									/>
-									<FormField
-										control={form.control}
-										name="uppercaseHex"
-										render={({ field }) => (
-											<FormItem className="flex items-center gap-2">
-												<FormControl>
-													<Checkbox
-														checked={field.value}
-														onCheckedChange={field.onChange}
-														disabled={form.watch("colorFormat") !== "hex"}
-													/>
-												</FormControl>
-												<FormLabel>Uppercase hex</FormLabel>
-												<FormMessage />
-											</FormItem>
-										)}
-									/>
-								</div>
+						</FieldGroup>
+						<FieldGroup className="flex flex-col gap-3">
+							<h2 className="text-base font-medium">Color Output</h2>
+							<div className="ml-0.75 flex flex-col gap-3 border-l py-1 pl-2">
+								<form.AppField
+									name="colorFormat"
+									children={(field) => (
+										<field.SelectField
+											label="colorFormat"
+											items={supportedColorFormats.map((v) => v)}
+											className="w-35"
+										/>
+									)}
+								/>
+								<form.AppField
+									name="uppercaseHex"
+									children={(field) => (
+										<field.CheckboxField label="Uppercase Hex" />
+									)}
+								/>
 							</div>
-							<div className="flex flex-col gap-3">
-								<h2 className="text-base font-medium">Formatting</h2>
-								<div className="ml-0.75 flex flex-col gap-3 border-l py-1 pl-2">
-									<FormField
-										control={form.control}
-										name="indentation.type"
-										render={({ field }) => (
-											<FormItem>
-												<FormLabel>Indentation type</FormLabel>
-												<FormControl>
-													<RadioGroup
-														onValueChange={(v) => {
-															if (v === "space") {
-																form.setValue("indentation", {
-																	type: "space",
-																	size: "4",
-																});
-															} else {
-																field.onChange(v);
-															}
-														}}
-														defaultValue={field.value}
-														className="flex flex-col"
-													>
-														<FormItem className="flex items-center gap-2">
-															<FormControl>
-																<RadioGroupItem value="tab" />
-															</FormControl>
-															<FormLabel className="font-normal">Tab</FormLabel>
-														</FormItem>
-														<FormItem className="flex items-center gap-2">
-															<FormControl>
-																<RadioGroupItem value="space" />
-															</FormControl>
-															<FormLabel className="font-normal">
-																Space
-															</FormLabel>
-														</FormItem>
-													</RadioGroup>
-												</FormControl>
-												<FormMessage />
-											</FormItem>
-										)}
-									/>
-									<FormField
-										control={form.control}
-										name="indentation.size"
-										render={({ field }) => (
-											<FormItem>
-												<FormLabel>Indentation size</FormLabel>
-												<FormControl>
-													<RadioGroup
-														onValueChange={(v) => field.onChange(v)}
-														defaultValue={"4"}
-														className="flex flex-col"
-														disabled={
-															form.watch("indentation.type") !== "space"
-														}
-													>
-														<FormItem className="flex items-center gap-3">
-															<FormControl>
-																<RadioGroupItem value="2" />
-															</FormControl>
-															<FormLabel className="font-normal">2</FormLabel>
-														</FormItem>
-														<FormItem className="flex items-center gap-3">
-															<FormControl>
-																<RadioGroupItem value="4" />
-															</FormControl>
-															<FormLabel className="font-normal">4</FormLabel>
-														</FormItem>
-													</RadioGroup>
-												</FormControl>
-												<FormMessage />
-											</FormItem>
-										)}
-									/>
-								</div>
+						</FieldGroup>
+						<FieldGroup className="flex flex-col gap-3">
+							<h2 className="text-base font-medium">Formatting</h2>
+							<div className="ml-0.75 flex flex-col gap-3 border-l py-1 pl-2">
+								<form.AppField
+									name="indentation.type"
+									children={(field) => (
+										<field.RadioGroupField
+											label="Indentation Type"
+											items={[
+												{ value: "tab", label: "Tab" },
+												{ value: "space", label: "Space" },
+											]}
+										/>
+									)}
+								/>
+								<form.AppField
+									name="indentation.size"
+									children={(field) => (
+										<field.RadioGroupField
+											label="Indentation Size"
+											items={[
+												{ value: "2", label: "2" },
+												{ value: "4", label: "4" },
+											]}
+										/>
+									)}
+								/>
 							</div>
-						</form>
-					</Form>
+						</FieldGroup>
+					</form>
 					{cssOutput && (
 						<div className="relative col-span-2 size-full max-h-[calc(100vh-20rem)] min-w-0 font-mono text-white md:max-w-[calc(100%-1.5rem)] dark:text-black">
 							<Button

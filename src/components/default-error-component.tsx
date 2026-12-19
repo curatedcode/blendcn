@@ -1,4 +1,5 @@
 import { type ErrorComponentProps, Link } from "@tanstack/react-router";
+
 import { Logo } from "#/components/logo";
 import { Button } from "#/components/ui/button";
 
@@ -18,7 +19,7 @@ export function DefaultErrorComponent({ error }: ErrorComponentProps) {
 					An error occurred while loading this page.
 				</p>
 				<div className="flex flex-col items-center gap-2">
-					<Button asChild variant="link" className="text-blue-500">
+					<Button variant="link" className="text-blue-500">
 						<Link to="/">Return home</Link>
 					</Button>
 					<Button

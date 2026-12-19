@@ -1,5 +1,7 @@
+import { cn } from "cn";
 import { InfoIcon, XIcon } from "lucide-react";
 import * as React from "react";
+
 import { Button } from "#/components/ui/button";
 import {
 	Dialog,
@@ -21,9 +23,8 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "#/components/ui/tooltip";
-import { formatOklch } from "#/lib/colors/serialize-colors";
 import { useCopyToClipboard } from "#/hooks/use-copy-to-clipboard";
-import { cn } from "#/lib/utils";
+import { formatOklch } from "#/lib/colors/serialize-colors";
 
 const brightColors = ["amber", "yellow", "lime", "mint", "sky"];
 
@@ -64,10 +65,10 @@ export const CustomSwatch = ({
 			<DialogContent
 				ref={contentRef}
 				showCloseButton={false}
-				onOpenAutoFocus={(event) => {
-					event.preventDefault();
-					contentRef.current?.focus();
-				}}
+				// onOpenAutoFocus={(event) => {
+				// 	event.preventDefault();
+				// 	contentRef.current?.focus();
+				// }}
 				className="max-h-[calc(100%-2rem)] overflow-x-hidden overflow-y-auto px-2 pt-7.5 sm:px-6 sm:pt-6"
 			>
 				<DialogHeader className="sr-only">
@@ -132,7 +133,7 @@ export const CustomSwatch = ({
 							<div className="flex w-32 items-center gap-1.5">
 								<span>Alpha color</span>
 								<Popover modal>
-									<PopoverTrigger asChild>
+									<PopoverTrigger>
 										<Button variant="ghost" size={"icon"} className="size-7">
 											<InfoIcon className="size-3.5" />
 											<span className="sr-only">Learn more</span>
@@ -216,11 +217,11 @@ const CopyButton = ({
 
 	return (
 		<Tooltip
-			disableHoverableContent
+			disableHoverablePopup
 			onOpenChange={(open) => setState({ open })}
 			open={state.open}
 		>
-			<TooltipTrigger asChild>
+			<TooltipTrigger>
 				<Button
 					variant="ghost"
 					ref={ref}

@@ -1,9 +1,9 @@
-import { brandRules, serializeColors } from "#/lib/colors/serialize-colors";
 import * as React from "react";
 import { useTheme } from "#/components/theme-provider";
 import { useSessionStorage } from "#/hooks/use-session-storage";
 import { generateColors } from "#/lib/colors/generate-colors";
 import { generatePaletteMappings } from "#/lib/colors/generate-palette-mappings";
+import { brandRules, serializeColors } from "#/lib/colors/serialize-colors";
 
 type ColorContextType = {
 	preserveBrandColor: boolean;
@@ -345,7 +345,7 @@ function getColorCss(
 ) {
 	const selector = params.isDarkMode ? ".dark" : ":root";
 	if ("mappings" in params)
-		return selector + " {\n" + serializeColors(params.mappings) + "\n}";
+		return `${selector} {\n${serializeColors(params.mappings)}\n}`;
 	const { accent, background, gray } = params;
 
 	return `

@@ -1,7 +1,7 @@
 import { useColorContext } from "#/components/color-context";
 import { ColorTextField } from "#/components/color-field/color-text-field";
-import { Switch } from "#/components/ui/switch";
 import { Label } from "#/components/ui/label";
+import { Switch } from "#/components/ui/switch";
 
 export function ColorPickerSection() {
 	const {
@@ -59,7 +59,9 @@ export function ColorPickerSection() {
 				<div className="space-y-1">
 					<Label htmlFor="preserve-brand">Preserve accent color</Label>
 					<p className="text-xs text-muted-foreground" id="brand-hint">
-Keep your chosen accent color on primary actions for a more vibrant look.</p>
+						Keep your chosen accent color on primary actions for a more vibrant
+						look.
+					</p>
 				</div>
 			</div>
 		</>

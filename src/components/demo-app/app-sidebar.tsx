@@ -87,7 +87,7 @@ export function AppSidebar({
 					<SidebarHeader>
 						<SidebarMenu>
 							<SidebarMenuItem>
-								<SidebarMenuButton size="lg" asChild>
+								<SidebarMenuButton size="lg">
 									<a href="#">
 										<div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
 											<CommandIcon className="size-4" />

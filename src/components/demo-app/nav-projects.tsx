@@ -5,6 +5,7 @@ import {
 	ShareIcon,
 	Trash2Icon,
 } from "lucide-react";
+
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -35,7 +36,7 @@ export function NavProjects({
 			<SidebarMenu>
 				{projects.map((item) => (
 					<SidebarMenuItem key={item.title}>
-						<SidebarMenuButton asChild>
+						<SidebarMenuButton>
 							<a href="#">
 								<div
 									className="size-4 rounded-md"
@@ -45,7 +46,7 @@ export function NavProjects({
 							</a>
 						</SidebarMenuButton>
 						<DropdownMenu>
-							<DropdownMenuTrigger asChild>
+							<DropdownMenuTrigger>
 								<SidebarMenuAction showOnHover>
 									<MoreHorizontalIcon />
 									<span className="sr-only">More</span>

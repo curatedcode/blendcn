@@ -1,4 +1,5 @@
 import { BriefcaseIcon, PlusIcon, SparkleIcon } from "lucide-react";
+
 import { demoProjects } from "#/components/demo-app/demo-data";
 import { Button } from "#/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "#/components/ui/card";

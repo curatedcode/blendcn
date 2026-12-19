@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+
 import { Logo } from "#/components/logo";
 import { Button } from "#/components/ui/button";
 
@@ -15,7 +16,7 @@ export function DefaultNotFoundComponent() {
 				<p className="mx-auto mb-8 max-w-prose text-base text-pretty text-muted-foreground">
 					The page you’re looking for doesn’t exist or moved.
 				</p>
-				<Button asChild variant={"link"} className="text-blue-500">
+				<Button variant={"link"} className="text-blue-500">
 					<Link to="/">Return home</Link>
 				</Button>
 			</section>

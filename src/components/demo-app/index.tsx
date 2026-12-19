@@ -1,5 +1,7 @@
+import { cn } from "cn";
 import dayjs from "dayjs";
 import * as React from "react";
+
 import { demoProjects } from "#/components/demo-app/demo-data";
 import {
 	Breadcrumb,
@@ -11,7 +13,6 @@ import {
 } from "#/components/ui/breadcrumb";
 import { Separator } from "#/components/ui/separator";
 import { SidebarProvider, SidebarTrigger } from "#/components/ui/sidebar";
-import { cn } from "#/lib/utils";
 
 const AppSidebar = React.lazy(() =>
 	import("#/components/demo-app/app-sidebar").then((module) => ({
