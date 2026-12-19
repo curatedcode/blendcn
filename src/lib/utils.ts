@@ -1,8 +1,4 @@
 import type * as React from "react";
-import type { UseFormReturn } from "react-hook-form";
-
-export type ExtractSchemaFromForm<T> =
-	T extends UseFormReturn<infer U> ? U : never;
 
 export function composeRefs<T>(...refs: React.Ref<T>[]): React.RefCallback<T> {
 	return (instance: T) => {
