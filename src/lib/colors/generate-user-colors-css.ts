@@ -4,6 +4,11 @@ import {
 	scrollbarCssVariables,
 	shadcnCssVariables,
 } from "#/components/color-field/types";
+import {
+	brandKeys,
+	brandRules,
+	formatOklch,
+} from "#/lib/colors/serialize-colors";
 
 type TabIndentationType = {
 	type: "tab";
@@ -90,9 +95,20 @@ export function generateUserColorsCss<
 		}
 	}
 
-	const colorVariables = includeScrollbarStyling
-		? [...shadcnCssVariables, ...scrollbarCssVariables]
-		: shadcnCssVariables;
+	const branded = selectors.every(
+		({ theme }) =>
+			"primary-text" in paletteMappings[theme] &&
+			!("primary-active" in paletteMappings[theme]),
+	);
+	const colorVariables = [
+		...shadcnCssVariables,
+		...(includeScrollbarStyling ? scrollbarCssVariables : []),
+		...(branded ? brandKeys : []),
+	];
+	const tokenValue = (theme: "light" | "dark", key: string) => {
+		const tokens: Record<string, string> = paletteMappings[theme];
+		return tokens[key];
+	};
 
 	// this is ugly but if we don't do it then we get our output has awkward indentation. (same for the others below)
 	const colorValuesCss = selectors
@@ -103,7 +119,7 @@ export function generateUserColorsCss<
 					selector === ":root" &&
 					"\t--radius: 0.625rem;",
 				...colorVariables.map((key) => {
-					let color = paletteMappings[theme][key];
+					let color = tokenValue(theme, key);
 
 					if (color === "" || !color) {
 						throw new Error(
@@ -112,18 +128,18 @@ export function generateUserColorsCss<
 					}
 
 					if (colorFormat === "hex") {
+						color = new Color(color)
+							.to("srgb")
+							.toString({ format: "hex", collapse: false });
 						if (uppercaseHex) {
 							color = color.charAt(0) === "#" ? color.toUpperCase() : color;
 						} else {
 							color = color.toLowerCase();
 						}
+					} else if (colorFormat === "oklch") {
+						color = formatOklch(color);
 					} else {
-						color = new Color(color).to(colorFormat).toString();
-						if (typeof color !== "string") {
-							throw new Error(
-								`Unable to transform color '${color}' into an oklch color.`,
-							);
-						}
+						color = new Color(color).to(colorFormat).toString({ precision: 9 });
 					}
 
 					return `\t--${key}: ${color};`;
@@ -146,7 +162,7 @@ export function generateUserColorsCss<
 					[
 						`\t\t${selector} {`,
 						...colorVariables.map((key) => {
-							const color = paletteMappings[theme][key];
+							const color = tokenValue(theme, key);
 
 							if (color === "" || !color) {
 								throw new Error(
@@ -154,15 +170,7 @@ export function generateUserColorsCss<
 								);
 							}
 
-							const oklchColor = new Color(color).to("oklch").toString();
-
-							if (typeof oklchColor !== "string") {
-								throw new Error(
-									`Unable to transform color '${color}' into an oklch color.`,
-								);
-							}
-
-							return `\t\t\t--${key}: ${oklchColor};`;
+							return `\t\t\t--${key}: ${formatOklch(color)};`;
 						}),
 						"\t\t}",
 					].join("\n"),
@@ -178,10 +186,7 @@ export function generateUserColorsCss<
 		"\t--radius-md: calc(var(--radius) - 2px);",
 		"\t--radius-lg: var(--radius);",
 		"\t--radius-xl: calc(var(--radius) + 4px);",
-		...[
-			...shadcnCssVariables,
-			...(includeScrollbarStyling ? scrollbarCssVariables : []),
-		].map((key) => `\t--color-${key}: var(--${key});`),
+		...colorVariables.map((key) => `\t--color-${key}: var(--${key});`),
 		"}",
 	].join("\n");
 
@@ -255,6 +260,7 @@ export function generateUserColorsCss<
 		includeThemeInlineVariables && themeInlineVariables,
 		colorValuesCss,
 		supportsMediaQueryCss,
+		branded && brandRules(selectors.map((row) => row.selector)),
 		(includeThemeInlineVariables || includeScrollbarStyling) && baseLayerCss,
 	].filter((v): v is string => Boolean(v));
 

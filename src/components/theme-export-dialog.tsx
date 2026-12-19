@@ -126,7 +126,11 @@ export function ThemeExportDialog() {
 	}, [form.watch, form.handleSubmit, onSubmit]);
 
 	return (
-		<Dialog>
+		<Dialog
+			onOpenChange={(open) => {
+				if (open) onSubmit(formSchema.parse(form.getValues()));
+			}}
+		>
 			<div className="rounded-md bg-muted">
 				<DialogTrigger asChild>
 					<Button
