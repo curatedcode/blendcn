@@ -46,12 +46,14 @@ export function NavProjects({
 							</a>
 						</SidebarMenuButton>
 						<DropdownMenu>
-							<DropdownMenuTrigger>
-								<SidebarMenuAction showOnHover>
-									<MoreHorizontalIcon />
-									<span className="sr-only">More</span>
-								</SidebarMenuAction>
-							</DropdownMenuTrigger>
+							<DropdownMenuTrigger
+								render={(props) => (
+									<SidebarMenuAction showOnHover {...props}>
+										<MoreHorizontalIcon />
+										<span className="sr-only">More</span>
+									</SidebarMenuAction>
+								)}
+							></DropdownMenuTrigger>
 							<DropdownMenuContent
 								className="w-48"
 								side={isMobile ? "bottom" : "right"}

@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import {
 	BadgeCheckIcon,
 	BellIcon,
@@ -6,7 +7,6 @@ import {
 	LogOutIcon,
 	SparklesIcon,
 } from "lucide-react";
-
 import { Avatar, AvatarFallback, AvatarImage } from "#/components/ui/avatar";
 import {
 	DropdownMenu,
@@ -46,28 +46,34 @@ export function NavUser({
 		<SidebarMenu>
 			<SidebarMenuItem>
 				<DropdownMenu>
-					<DropdownMenuTrigger>
-						<SidebarMenuButton
-							size="lg"
-							className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-						>
-							<Avatar className="flex size-8 items-center justify-center rounded-lg bg-primary text-sm tracking-wider text-primary-foreground">
-								<AvatarImage
-									src={user.avatarUrl}
-									alt={`${user.name.firstName} ${user.name.lastName}`}
-								/>
-								<AvatarFallback>
-									{userFirstNameFirstLetter}
-									{userLastNameFirstLetter}
-								</AvatarFallback>
-							</Avatar>
-							<div className="grid flex-1 text-left text-sm leading-tight">
-								<span className="truncate font-medium">{userFullName}</span>
-								<span className="truncate text-xs">{user.email}</span>
-							</div>
-							<ChevronsUpDownIcon className="ml-auto size-4" />
-						</SidebarMenuButton>
-					</DropdownMenuTrigger>
+					<DropdownMenuTrigger
+						render={({ className, ...props }) => (
+							<SidebarMenuButton
+								size="lg"
+								className={cn(
+									className,
+									"data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground",
+								)}
+								{...props}
+							>
+								<Avatar className="flex size-8 items-center justify-center rounded-lg bg-primary text-sm tracking-wider text-primary-foreground">
+									<AvatarImage
+										src={user.avatarUrl}
+										alt={`${user.name.firstName} ${user.name.lastName}`}
+									/>
+									<AvatarFallback>
+										{userFirstNameFirstLetter}
+										{userLastNameFirstLetter}
+									</AvatarFallback>
+								</Avatar>
+								<div className="grid flex-1 text-left text-sm leading-tight">
+									<span className="truncate font-medium">{userFullName}</span>
+									<span className="truncate text-xs">{user.email}</span>
+								</div>
+								<ChevronsUpDownIcon className="ml-auto size-4" />
+							</SidebarMenuButton>
+						)}
+					/>
 					<DropdownMenuContent
 						className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
 						side={isMobile ? "bottom" : "right"}
