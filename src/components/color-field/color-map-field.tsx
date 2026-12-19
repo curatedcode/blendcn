@@ -14,7 +14,6 @@ import {
 } from "#/components/color-field/helpers";
 import {
 	type allCssVariables,
-	colorMappings,
 	DEFAULT_INPUT_COLOR,
 	themeTokens,
 } from "#/components/color-field/types";
@@ -50,13 +49,12 @@ export function ColorMapField({ id, cssVariable }: ColorMapFieldProps) {
 		paletteStylesObject,
 		paletteStylesElementRef,
 		setPaletteMappings,
-		accentValue,
-		grayValue,
-		bgValue,
+		defaultMappings,
+		paletteMappings,
 	} = useColorContext();
 
-	const defaultSelectValue: (typeof themeTokens)[number] =
-		colorMappings[cssVariable];
+	const defaultSelectValue = defaultMappings[theme][cssVariable];
+	const currentValue = paletteMappings[theme][cssVariable];
 
 	const inputRef = React.useRef<HTMLInputElement>(null);
 
@@ -69,24 +67,8 @@ export function ColorMapField({ id, cssVariable }: ColorMapFieldProps) {
 				rawColor: color,
 			};
 		},
-		{
-			variable: defaultSelectValue,
-			paletteStylesObject,
-			theme,
-		},
-		(arg: {
-			variable: Parameters<typeof getColorFromPalette>["0"]["variable"];
-			paletteStylesObject: ReturnType<
-				typeof useColorContext
-			>["paletteStylesObject"];
-			theme: typeof resolvedTheme;
-		}) => {
-			const color = getColorFromPalette({
-				variable: arg.variable,
-				paletteStylesObject: arg.paletteStylesObject,
-				theme: arg.theme,
-			});
-
+		currentValue,
+		(color: string) => {
 			const displayColor = toShortFormat(color);
 
 			return {
@@ -211,19 +193,12 @@ export function ColorMapField({ id, cssVariable }: ColorMapFieldProps) {
 	}
 
 	React.useEffect(() => {
-		const newColor = getColorFromPalette({
-			variable: defaultSelectValue,
-			paletteStylesObject,
-			theme,
-		});
-
-		setColor(newColor);
-		setInputValue(toShortFormat(newColor) ?? color.displayColor);
-	}, [theme, paletteStylesObject]);
-
-	React.useEffect(() => {
-		setSelectedVar(defaultSelectValue);
-	}, [accentValue, grayValue, bgValue]);
+		const displayColor = toShortFormat(currentValue) ?? currentValue;
+		setColor(currentValue);
+		setInputValue(displayColor);
+		committedColorRef.current = { displayColor, rawColor: currentValue };
+		setSelectedVar(currentValue);
+	}, [currentValue, theme]);
 
 	return (
 		// biome-ignore lint/a11y/noStaticElementInteractions: Allow us to react to any click in/on this div to highlight all text
@@ -357,11 +332,7 @@ export function ColorMapField({ id, cssVariable }: ColorMapFieldProps) {
 					size={"icon"}
 					onClick={() => {
 						setSelectedVar(defaultSelectValue);
-						const defaultColor = getColorFromPalette({
-							variable: defaultSelectValue,
-							paletteStylesObject,
-							theme,
-						});
+						const defaultColor = defaultSelectValue;
 						const displayColor = toShortFormat(defaultColor);
 						const newColor: ColorState = {
 							displayColor: displayColor || defaultColor,

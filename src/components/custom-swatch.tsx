@@ -21,6 +21,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "#/components/ui/tooltip";
+import { formatOklch } from "#/lib/colors/serialize-colors";
 import { useCopyToClipboard } from "#/hooks/use-copy-to-clipboard";
 import { cn } from "#/lib/utils";
 
@@ -125,7 +126,7 @@ export const CustomSwatch = ({
 						<Separator className="my-2" />
 						<div className="flex flex-col gap-0.5 md:flex-row md:items-center">
 							<span className="w-32">Solid color</span>
-							<CopyButton>{solidColor}</CopyButton>
+							<CopyButton>{formatOklch(solidColor)}</CopyButton>
 						</div>
 						<div className="flex flex-col gap-0.5 md:flex-row md:items-center">
 							<div className="flex w-32 items-center gap-1.5">
@@ -155,7 +156,9 @@ export const CustomSwatch = ({
 									</PopoverContent>
 								</Popover>
 							</div>
-							<CopyButton className="-mt-1 md:mt-0">{alphaColor}</CopyButton>
+							<CopyButton className="-mt-1 md:mt-0">
+								{formatOklch(alphaColor)}
+							</CopyButton>
 						</div>
 					</div>
 				</div>

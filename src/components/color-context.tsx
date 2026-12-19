@@ -1,3 +1,4 @@
+import { brandRules, serializeColors } from "#/lib/colors/serialize-colors";
 import * as React from "react";
 import { useTheme } from "#/components/theme-provider";
 import { useSessionStorage } from "#/hooks/use-session-storage";
@@ -5,6 +6,8 @@ import { generateColors } from "#/lib/colors/generate-colors";
 import { generatePaletteMappings } from "#/lib/colors/generate-palette-mappings";
 
 type ColorContextType = {
+	preserveBrandColor: boolean;
+	setPreserveBrandColor: React.Dispatch<React.SetStateAction<boolean>>;
 	result: ReturnType<typeof generateColors>;
 	accentValue: string;
 	grayValue: string;
@@ -16,6 +19,7 @@ type ColorContextType = {
 	paletteStylesObject: { light: GeneratedColors; dark: GeneratedColors };
 	getColorCss: typeof getColorCss;
 	paletteStylesElementRef: React.RefObject<HTMLStyleElement | null>;
+	defaultMappings: ReturnType<typeof generatePaletteMappings>;
 	paletteMappings: ReturnType<typeof generatePaletteMappings>;
 	/** Needs to be a color value, hex/hsl/oklch etc. */
 	setPaletteMappings: React.Dispatch<
@@ -106,9 +110,20 @@ export function ColorContextProvider({ children }: ColorContextProviderProps) {
 		[darkAccentValue, darkGrayValue, darkBgValue],
 	);
 
-	const [paletteMappings, setPaletteMappings] = React.useState(
-		generatePaletteMappings({ light: lightModeResult, dark: darkModeResult }),
+	const [preserveBrandColor, setPreserveBrandColor] = useSessionStorage(
+		"colors/preserveBrandColor",
+		false,
+		{ initializeWithValue: false },
 	);
+	const defaultMappings = React.useMemo(
+		() =>
+			generatePaletteMappings(
+				{ light: lightModeResult, dark: darkModeResult },
+				{ preserveBrandColor },
+			),
+		[lightModeResult, darkModeResult, preserveBrandColor],
+	);
+	const [paletteMappings, setPaletteMappings] = React.useState(defaultMappings);
 
 	const result = effectiveTheme === "dark" ? darkModeResult : lightModeResult;
 
@@ -127,10 +142,11 @@ export function ColorContextProvider({ children }: ColorContextProviderProps) {
 	const { stylesheet, styleObject } = React.useMemo(
 		() =>
 			getNewPreviewStyles({
+				mappings: paletteMappings,
 				lightColors: lightModeResult,
 				darkColors: darkModeResult,
 			}),
-		[darkModeResult, lightModeResult],
+		[darkModeResult, lightModeResult, paletteMappings],
 	);
 
 	const paletteStylesElementRef = React.useRef<HTMLStyleElement>(null);
@@ -148,6 +164,9 @@ export function ColorContextProvider({ children }: ColorContextProviderProps) {
 			paletteStylesObject: styleObject,
 			getColorCss,
 			paletteStylesElementRef,
+			preserveBrandColor,
+			setPreserveBrandColor,
+			defaultMappings,
 			paletteMappings,
 			setPaletteMappings,
 		}),
@@ -161,15 +180,35 @@ export function ColorContextProvider({ children }: ColorContextProviderProps) {
 			setBgValue,
 			stylesheet,
 			styleObject,
+			preserveBrandColor,
+			setPreserveBrandColor,
+			defaultMappings,
 			paletteMappings,
 		],
 	);
 
+	// Preserve explicit user overrides while recomputing generated defaults.
+	const previousDefaults = React.useRef(defaultMappings);
 	React.useEffect(() => {
-		setPaletteMappings(
-			generatePaletteMappings({ light: lightModeResult, dark: darkModeResult }),
-		);
-	}, [lightModeResult, darkModeResult]);
+		const previous = previousDefaults.current;
+		previousDefaults.current = defaultMappings;
+		if (previous === defaultMappings) return;
+		setPaletteMappings((current) => {
+			const next = {
+				light: { ...defaultMappings.light },
+				dark: { ...defaultMappings.dark },
+			};
+			for (const mode of ["light", "dark"] as const) {
+				for (const key of Object.keys(
+					previous[mode],
+				) as (keyof typeof current.light)[]) {
+					if (key in next[mode] && current[mode][key] !== previous[mode][key])
+						next[mode][key] = current[mode][key];
+				}
+			}
+			return next;
+		});
+	}, [defaultMappings]);
 
 	return (
 		<ColorContext.Provider value={memoValues}>
@@ -186,44 +225,24 @@ export function ColorContextProvider({ children }: ColorContextProviderProps) {
 }
 
 interface GetNewPreviewStylesParams {
+	mappings: ReturnType<typeof generatePaletteMappings>;
 	lightColors: GeneratedColors;
 	darkColors: GeneratedColors;
 }
 
 const getNewPreviewStyles = ({
+	mappings,
 	lightColors,
 	darkColors,
 }: GetNewPreviewStylesParams) => {
 	const lightColorsCss = getColorCss({
 		isDarkMode: false,
-		accent: {
-			contrast: lightColors.accentContrast,
-			scale: lightColors.accentScale,
-			surface: lightColors.accentSurface,
-		},
-		background: lightColors.background,
-		gray: {
-			contrast: "#fff",
-			scale: lightColors.grayScale,
-			surface: lightColors.graySurface,
-		},
+		mappings: mappings.light,
 	});
-
 	const darkColorsCss = getColorCss({
 		isDarkMode: true,
-		accent: {
-			contrast: darkColors.accentContrast,
-			scale: darkColors.accentScale,
-			surface: darkColors.accentSurface,
-		},
-		background: darkColors.background,
-		gray: {
-			contrast: "#fff",
-			scale: darkColors.grayScale,
-			surface: darkColors.graySurface,
-		},
+		mappings: mappings.dark,
 	});
-
 	return {
 		stylesheet: `
 :root {
@@ -290,6 +309,7 @@ const getNewPreviewStyles = ({
 
 ${lightColorsCss}
 ${darkColorsCss}
+${"primary-text" in mappings.light ? brandRules([":root", ".dark"]) : ""}
   `.trim(),
 		styleObject: {
 			light: lightColors,
@@ -315,13 +335,18 @@ interface GetColorCssParams {
 	background: string;
 }
 
-function getColorCss({
-	isDarkMode,
-	accent,
-	background,
-	gray,
-}: GetColorCssParams) {
-	const selector = isDarkMode ? ".dark" : ":root";
+function getColorCss(
+	params:
+		| GetColorCssParams
+		| {
+				isDarkMode: boolean;
+				mappings: ReturnType<typeof generatePaletteMappings>["light"];
+		  },
+) {
+	const selector = params.isDarkMode ? ".dark" : ":root";
+	if ("mappings" in params)
+		return selector + " {\n" + serializeColors(params.mappings) + "\n}";
+	const { accent, background, gray } = params;
 
 	return `
 ${selector} {

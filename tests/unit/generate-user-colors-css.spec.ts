@@ -1,3 +1,4 @@
+import { formatOklch } from "#/lib/colors/serialize-colors";
 import Color from "colorjs.io";
 import { describe, expect, test } from "vitest";
 import type { useColorContext } from "#/components/color-context";
@@ -228,7 +229,7 @@ describe("generateUserColorsCss fn output", () => {
 		const shouldBe = [
 			":root {",
 			...keyValues.map(
-				({ key, value }) => `\t--${key}: ${new Color(value).to("oklch")};`,
+				({ key, value }) => `\t--${key}: ${formatOklch(value)};`,
 			),
 			"}",
 		].join("\n");
@@ -255,7 +256,8 @@ describe("generateUserColorsCss fn output", () => {
 		const shouldBe = [
 			":root {",
 			...keyValues.map(
-				({ key, value }) => `\t--${key}: ${new Color(value).to("hsl")};`,
+				({ key, value }) =>
+					`\t--${key}: ${new Color(value).to("hsl").toString({ precision: 9 })};`,
 			),
 			"}",
 		].join("\n");
@@ -282,7 +284,8 @@ describe("generateUserColorsCss fn output", () => {
 		const shouldBe = [
 			":root {",
 			...keyValues.map(
-				({ key, value }) => `\t--${key}: ${new Color(value).to("srgb")};`,
+				({ key, value }) =>
+					`\t--${key}: ${new Color(value).to("srgb").toString({ precision: 9 })};`,
 			),
 			"}",
 		].join("\n");
@@ -343,8 +346,7 @@ describe("generateUserColorsCss fn output", () => {
 			"\t@media (color-gamut: p3) {",
 			"\t\t:root {",
 			...keyValues.map(
-				({ key, value }) =>
-					`\t\t\t--${key}: ${new Color(value).to("oklch").toString()};`,
+				({ key, value }) => `\t\t\t--${key}: ${formatOklch(value)};`,
 			),
 			"\t\t}",
 			"\t}",
@@ -365,7 +367,7 @@ describe("generateUserColorsCss fn output", () => {
 		).toStrictEqual([paletteShouldBe, supportsMediaShouldBe].join("\n\n"));
 	});
 
-	test("includes @supports media query when includeSupportsMediaQuery is true and colorFormat is not oklch", () => {
+	test("omits redundant @supports for OKLCH", () => {
 		const keyValues = Object.entries(mockPaletteMappings.light).map(
 			([key, value]) => ({ key, value }),
 		);
@@ -373,8 +375,7 @@ describe("generateUserColorsCss fn output", () => {
 		const shouldBe = [
 			":root {",
 			...keyValues.map(
-				({ key, value }) =>
-					`\t--${key}: ${new Color(value).to("oklch").toString()};`,
+				({ key, value }) => `\t--${key}: ${formatOklch(value)};`,
 			),
 			"}",
 		].join("\n");
@@ -719,7 +720,7 @@ describe("generateUserColorsCss fn output", () => {
 			".dark {",
 			...darkKeyValues.map(
 				({ key, value }) =>
-					`\t--${key}: ${value.startsWith("#") ? value.toUpperCase() : value};`,
+					`\t--${key}: ${key === "card" ? "#0000000D" : value.toUpperCase()};`,
 			),
 			"}",
 		].join("\n");
@@ -729,14 +730,12 @@ describe("generateUserColorsCss fn output", () => {
 			"\t@media (color-gamut: p3) {",
 			"\t\t:root {",
 			...lightKeyValues.map(
-				({ key, value }) =>
-					`\t\t\t--${key}: ${new Color(value).to("oklch").toString()};`,
+				({ key, value }) => `\t\t\t--${key}: ${formatOklch(value)};`,
 			),
 			"\t\t}",
 			"\t\t.dark {",
 			...darkKeyValues.map(
-				({ key, value }) =>
-					`\t\t\t--${key}: ${new Color(value).to("oklch").toString()};`,
+				({ key, value }) => `\t\t\t--${key}: ${formatOklch(value)};`,
 			),
 			"\t\t}",
 			"\t}",
@@ -968,7 +967,7 @@ const mockPaletteMappings: {
 	dark: {
 		background: "#0b0f19",
 		foreground: "#eceef2",
-		card: "rgba(0, 0, 0, 0.05)",
+		card: "#0000000d",
 		"card-foreground": "#eceef2",
 		popover: "#202329",
 		"popover-foreground": "#eceef2",
