@@ -1,4 +1,4 @@
-import * as SelectPrimitive from "@radix-ui/react-select";
+import { Select as SelectPrimitive } from "@base-ui/react/select";
 import Color from "colorjs.io";
 import { BrushIcon, RotateCcwIcon } from "lucide-react";
 import * as React from "react";
@@ -21,7 +21,6 @@ import { useTheme } from "#/components/theme-provider";
 import { Button } from "#/components/ui/button";
 import { Input } from "#/components/ui/input";
 import {
-	Select,
 	SelectContent,
 	SelectGroup,
 	SelectItem,
@@ -301,17 +300,21 @@ export function ColorMapField({ id, cssVariable }: ColorMapFieldProps) {
 						/>
 					</div>
 				</div>
-				<Select onValueChange={handleSelect} value={selectedVar}>
-					<SelectPrimitive.SelectTrigger
+				<SelectPrimitive.Root value={selectedVar}>
+					<SelectPrimitive.Trigger
 						data-slot="select-trigger"
 						className="absolute top-1/2 right-0 flex h-9 w-7 -translate-y-1/2 items-center pr-2 hover:cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
 						title="Presets"
 					>
-						<SelectValue>
+						<SelectValue
+							onChange={(e) =>
+								handleSelect(e.currentTarget.nodeValue as string)
+							}
+						>
 							<span className="sr-only">{selectedVar}</span>
 							<BrushIcon className="size-4.5 stroke-[1.3]" />
 						</SelectValue>
-					</SelectPrimitive.SelectTrigger>
+					</SelectPrimitive.Trigger>
 					<SelectContent>
 						{userColorHistory.length ? (
 							<SelectGroup>
@@ -324,7 +327,7 @@ export function ColorMapField({ id, cssVariable }: ColorMapFieldProps) {
 							{themeTokenOptions}
 						</SelectGroup>
 					</SelectContent>
-				</Select>
+				</SelectPrimitive.Root>
 			</div>
 			{selectedVar !== defaultSelectValue && (
 				<Button
