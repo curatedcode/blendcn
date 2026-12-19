@@ -1,19 +1,19 @@
 import Color from "colorjs.io";
+import { clamp, composite, lch, mapGamut } from "#/lib/colors/gamut-mapping";
 import { generateAlpha } from "#/lib/colors/generate-alpha";
 import { generateScale } from "#/lib/colors/generate-scale";
 import { generateSurfaces } from "#/lib/colors/generate-surfaces";
-import { clamp, composite, lch, mapGamut } from "#/lib/colors/gamut-mapping";
 import {
 	black,
-	white,
 	foreground,
 	resolveContrast,
+	white,
 } from "#/lib/colors/resolve-contrast";
 import { serializeColor } from "#/lib/colors/serialize-colors";
 import {
-	twelve,
 	type ColorOptions,
 	type GeneratedColors,
+	twelve,
 } from "#/lib/colors/types";
 
 export function generateColors({

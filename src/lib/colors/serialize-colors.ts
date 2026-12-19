@@ -77,13 +77,13 @@ export function serializeColors(tokens: Record<string, string>, gamut?: Gamut) {
 export const brandKeys = ["primary-text", "primary-hover"] as const;
 export function brandRules(selectors: string[]) {
 	const scope =
-		selectors.length === 1 ? selectors[0] : ":is(" + selectors.join(", ") + ")";
+		selectors.length === 1 ? selectors[0] : `:is(${selectors.join(", ")})`;
 	return [
-		scope + " .text-primary {",
+		`${scope} .text-primary {`,
 		"\tcolor: var(--primary-text, var(--primary));",
 		"}",
-		scope + ' [class~="hover:bg-primary/90"]:hover,',
-		scope + ' a[class~="[a&]:hover:bg-primary/90"]:hover {',
+		`${scope} [class~="hover:bg-primary/90"]:hover,`,
+		`${scope} a[class~="[a&]:hover:bg-primary/90"]:hover {`,
 		"\tbackground-color: var(--primary-hover, var(--primary));",
 		"}",
 	].join("\n");
@@ -101,7 +101,7 @@ export function serializeTheme(
 		"\n}";
 	const extra =
 		theme.light["primary-text"] && !theme.light["primary-active"]
-			? "\n" + brandRules([":root", ".dark"])
+			? `\n${brandRules([":root", ".dark"])}`
 			: "";
 	if (!wide) return rules(theme, "srgb") + extra;
 	return (

@@ -1,5 +1,5 @@
 import Color from "colorjs.io";
-import { clamp, lch, mapGamut, composite } from "#/lib/colors/gamut-mapping";
+import { clamp, composite, lch, mapGamut } from "#/lib/colors/gamut-mapping";
 import type { Gamut } from "#/lib/colors/types";
 
 export const black = new Color("#000");

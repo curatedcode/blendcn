@@ -1,10 +1,10 @@
 import Color from "colorjs.io";
 import {
-	radixScaleNames,
+	type Appearance,
 	radixGrayScaleNames,
 	radixScaleColors,
+	radixScaleNames,
 	twelve,
-	type Appearance,
 } from "#/lib/colors/types";
 
 function load(mode: Appearance) {

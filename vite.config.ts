@@ -113,6 +113,6 @@ export default defineConfig({
 		compressPublicAssets: true,
 	},
 	resolve: {
-		tsconfigPaths: true
-	}
+		tsconfigPaths: true,
+	},
 });

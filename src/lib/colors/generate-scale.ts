@@ -3,7 +3,7 @@ import BezierEasing from "bezier-easing";
 import Color from "colorjs.io";
 import { clamp, lch, mapGamut } from "#/lib/colors/gamut-mapping";
 import { interpolateScale } from "#/lib/colors/interpolate-scale";
-import { twelve, type Appearance, type Gamut } from "#/lib/colors/types";
+import { type Appearance, type Gamut, twelve } from "#/lib/colors/types";
 
 const lightCurve = BezierEasing(0, 2, 0, 2);
 
