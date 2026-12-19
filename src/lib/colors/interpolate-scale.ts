@@ -1,6 +1,6 @@
 import Color from "colorjs.io";
 import { referenceScales } from "#/lib/colors/reference-scales";
-import { twelve, type Appearance } from "#/lib/colors/types";
+import { type Appearance, twelve } from "#/lib/colors/types";
 
 // Squared deltaEOK on already converted OKLab coordinates.
 function distanceSquared(a: Color, b: Color) {

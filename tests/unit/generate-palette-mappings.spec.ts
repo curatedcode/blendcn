@@ -3,8 +3,8 @@ import { expect, test } from "vitest";
 import { allCssVariables } from "#/components/color-field/types";
 import { generatePaletteMappings } from "#/lib/colors/generate-palette-mappings";
 import { generateTheme } from "#/lib/colors/generate-theme";
-import { validateTheme } from "#/lib/colors/validate-theme";
 import { generateUserColorsCss } from "#/lib/colors/generate-user-colors-css";
+import { validateTheme } from "#/lib/colors/validate-theme";
 
 function seeds(accent: string) {
 	const gray = "#8B8D98";
@@ -39,7 +39,7 @@ for (const mode of ["standard", "enhanced"] as const) {
 		"#fff",
 		"#888",
 		"#0044ff",
-	])(mode + " rendered token pairs for %s", (accent) => {
+	])(`${mode} rendered token pairs for %s`, (accent) => {
 		const theme = generateTheme(seeds(accent), { mode });
 		const blocks = Array.from(
 			theme.css.matchAll(/(:root|\.dark)\s*\{([^}]+)\}/g),
@@ -140,7 +140,7 @@ test("wide-gamut export preserves the sRGB fallback and matches the copy dialog"
 	const input = seeds("color(display-p3 1 0 0)");
 	const plain = generateTheme(input);
 	const wide = generateTheme(input, { gamut: "p3" });
-	expect(wide.css.startsWith(plain.css + "\n@supports")).toBe(true);
+	expect(wide.css.startsWith(`${plain.css}\n@supports`)).toBe(true);
 	expect(wide.css).toContain("@media (color-gamut: p3)");
 	expect(wide.p3?.tokens.light.primary).not.toBe(
 		plain.srgb.tokens.light.primary,
@@ -182,6 +182,7 @@ test("tinted surfaces preserve the canvas and support shared destructive text", 
 	input.light.background = "#eef4ff";
 	input.dark.background = "#10182a";
 	const result = generateTheme(input, { gamut: "p3" });
+	// biome-ignore lint/style/noNonNullAssertion: test will fail if this is null anyways
 	for (const variant of [result.srgb, result.p3!]) {
 		for (const mode of ["light", "dark"] as const) {
 			const tokens = variant.tokens[mode];

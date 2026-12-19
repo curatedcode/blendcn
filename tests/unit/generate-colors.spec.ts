@@ -2,8 +2,8 @@ import Color from "colorjs.io";
 import { describe, expect, test } from "vitest";
 import { generateAlpha } from "#/lib/colors/generate-alpha";
 import { generateColors } from "#/lib/colors/generate-colors";
+import { radixScaleColors, radixScaleNames } from "#/lib/colors/radix-data";
 import { formatOklch } from "#/lib/colors/serialize-colors";
-import { radixScaleNames, radixScaleColors } from "#/lib/colors/radix-data";
 
 const samples = [
 	"#2A69C0",
@@ -24,7 +24,7 @@ for (const appearance of ["light", "dark"] as const) {
 	const background = appearance === "light" ? "#fff9ef" : "#15121b";
 	const gray = "#E5E7EB";
 	for (const gamut of ["srgb", "p3"] as const) {
-		describe(appearance + " " + gamut, () => {
+		describe(`${appearance} ${gamut}`, () => {
 			test.each(samples)(
 				"finite scales and reversible alpha for %s",
 				(accent) => {
@@ -63,7 +63,7 @@ for (const appearance of ["light", "dark"] as const) {
 			);
 		});
 	}
-	test(appearance + " hover stays continuous at L=0.4", () => {
+	test(`${appearance} hover stays continuous at L=0.4`, () => {
 		const hover = (l: number) =>
 			new Color(
 				generateColors({
@@ -111,7 +111,7 @@ test.each([
 
 for (const appearance of ["light", "dark"] as const) {
 	test.each([...radixScaleNames])(
-		appearance + " retains eligible Radix step 9 anchors for %s",
+		`${appearance} retains eligible Radix step 9 anchors for %s`,
 		(name) => {
 			const key = appearance === "light" ? name : (`${name}Dark` as const);
 			const accent = Object.values(radixScaleColors[key])[8];

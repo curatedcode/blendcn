@@ -1,8 +1,8 @@
 import Color from "colorjs.io";
 import { expect, test } from "vitest";
-import { generateTheme } from "#/lib/colors/generate-theme";
 import { generateColors } from "#/lib/colors/generate-colors";
 import { generatePaletteMappings } from "#/lib/colors/generate-palette-mappings";
+import { generateTheme } from "#/lib/colors/generate-theme";
 import { formatOklch } from "#/lib/colors/serialize-colors";
 
 const backgrounds = [
@@ -43,7 +43,7 @@ test("sweep generated CSS and report reproducible counterexamples", () => {
 			const result = generateTheme(input, options);
 			for (const gamut of ["srgb", "p3"] as const) {
 				const output = result[gamut];
-				if (!output) throw new Error("Missing " + gamut);
+				if (!output) throw new Error(`Missing ${gamut}`);
 				for (const appearance of ["light", "dark"] as const) {
 					total++;
 					const diagnostics = output.diagnostics[appearance];
@@ -71,7 +71,7 @@ test("sweep generated CSS and report reproducible counterexamples", () => {
 						examples.gamut ??= { ...details, tokens: diagnostics.outOfGamut };
 					}
 					for (const check of diagnostics.failures) {
-						const key = mode + " " + check.role;
+						const key = `${mode} ${check.role}`;
 						counts[key] = (counts[key] ?? 0) + 1;
 						examples[key] ??= { ...details, ratio: check.ratio };
 					}

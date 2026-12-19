@@ -1,8 +1,8 @@
 import Color from "colorjs.io";
 import { expect, test } from "vitest";
+import { generatePaletteMappings } from "#/lib/colors/generate-palette-mappings";
 import { generateTheme } from "#/lib/colors/generate-theme";
 import { generateUserColorsCss } from "#/lib/colors/generate-user-colors-css";
-import { generatePaletteMappings } from "#/lib/colors/generate-palette-mappings";
 
 function seeds(accent: string) {
 	const gray = "#8b8d98";
@@ -18,6 +18,7 @@ test.each(["#000", "#050505", "#0a0b0c", "#fafafa", "#fff"])(
 			preserveBrandColor: true,
 			gamut: "p3",
 		});
+		// biome-ignore lint/style/noNonNullAssertion: test will fail if this is null
 		for (const variant of [theme.srgb, theme.p3!]) {
 			for (const mode of ["light", "dark"] as const) {
 				const tokens = variant.tokens[mode];

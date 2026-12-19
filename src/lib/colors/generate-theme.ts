@@ -4,13 +4,13 @@ import {
 	generatePaletteMappings,
 } from "#/lib/colors/generate-palette-mappings";
 import { formatOklch, serializeTheme } from "#/lib/colors/serialize-colors";
-import { validateTheme } from "#/lib/colors/validate-theme";
 import type {
 	ColorOptions,
 	Gamut,
 	MappingOptions,
 	ModePair,
 } from "#/lib/colors/types";
+import { validateTheme } from "#/lib/colors/validate-theme";
 
 type Seeds = Omit<ColorOptions, "appearance" | "gamut">;
 

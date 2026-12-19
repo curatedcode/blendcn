@@ -1,9 +1,9 @@
-import { formatOklch } from "#/lib/colors/serialize-colors";
 import Color from "colorjs.io";
 import { describe, expect, test } from "vitest";
 import type { useColorContext } from "#/components/color-context";
 import { shadcnCssVariables } from "#/components/color-field/types";
 import { generateUserColorsCss } from "#/lib/colors/generate-user-colors-css";
+import { formatOklch } from "#/lib/colors/serialize-colors";
 
 describe("generateUserColorsCss fn output", () => {
 	// Core

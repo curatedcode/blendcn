@@ -4,18 +4,18 @@ import { composite, lch, mapGamut } from "#/lib/colors/gamut-mapping";
 import { generateChartColors } from "#/lib/colors/generate-chart-colors";
 import { referenceScales } from "#/lib/colors/reference-scales";
 import {
+	black,
 	contrast,
 	foreground,
 	resolveContrast,
 	white,
-	black,
 } from "#/lib/colors/resolve-contrast";
 import { serializeColor as css } from "#/lib/colors/serialize-colors";
 import type {
 	Appearance,
 	GeneratedColors,
-	ModePair,
 	MappingOptions,
+	ModePair,
 } from "#/lib/colors/types";
 
 export type OutputColors = Record<keyof typeof colorMappings, string>;

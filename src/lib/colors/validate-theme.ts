@@ -1,7 +1,7 @@
 import Color from "colorjs.io";
 import { composite, lch } from "#/lib/colors/gamut-mapping";
-import { contrast, white } from "#/lib/colors/resolve-contrast";
 import type { OutputColors } from "#/lib/colors/generate-palette-mappings";
+import { contrast, white } from "#/lib/colors/resolve-contrast";
 import type { Gamut } from "#/lib/colors/types";
 
 export interface Check {
