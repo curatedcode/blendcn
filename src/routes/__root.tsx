@@ -10,7 +10,7 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { DefaultErrorComponent } from "#/components/default-error-component";
 import { DefaultNotFoundComponent } from "#/components/default-not-found-component";
 import { ThemeProvider } from "#/components/theme-provider";
-import { Toaster } from "#/components/ui/sonner";
+import { Toaster } from "#/components/ui/toast";
 import appCss from "#/styles/globals.css?url";
 
 export const Route = createRootRoute({
@@ -337,7 +337,7 @@ function RootLayout() {
 				<ThemeProvider>
 					<main>
 						<Outlet />
-						<Toaster position="top-center" />
+						<Toaster />
 					</main>
 				</ThemeProvider>
 				<TanStackDevtools
