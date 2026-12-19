@@ -1,4 +1,5 @@
 import { TargetIcon } from "lucide-react";
+
 import { demoGoals } from "#/components/demo-app/demo-data";
 import { Card, CardContent, CardHeader, CardTitle } from "#/components/ui/card";
 import { Progress } from "#/components/ui/progress";

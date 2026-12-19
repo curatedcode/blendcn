@@ -1,6 +1,8 @@
 /** biome-ignore-all lint/correctness/noChildrenProp: tanstack form */
 
+import { cn } from "cn";
 import { TimerIcon } from "lucide-react";
+
 import {
 	Accordion,
 	AccordionContent,
@@ -8,7 +10,6 @@ import {
 	AccordionTrigger,
 } from "#/components/ui/accordion";
 import { Card, CardContent, CardHeader, CardTitle } from "#/components/ui/card";
-import { cn } from "#/lib/utils";
 
 type Reminder = {
 	id: number;
@@ -62,7 +63,7 @@ export function RemindersSection({ className }: { className?: string }) {
 				</CardTitle>
 			</CardHeader>
 			<CardContent>
-				<Accordion type="single" defaultValue={"today"}>
+				<Accordion defaultValue={["today"]}>
 					<ReminderAccordionItem
 						title="Today"
 						value="today"

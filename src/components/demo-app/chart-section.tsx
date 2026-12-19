@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import dayjs from "dayjs";
 import * as React from "react";
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
@@ -22,7 +23,6 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "#/components/ui/select";
-import { cn } from "#/lib/utils";
 
 export function ChartSection({ className }: { className?: string }) {
 	const [timeRange, setTimeRange] = React.useState<"90d" | "30d" | "7d">("90d");
@@ -146,7 +146,6 @@ export function ChartSection({ className }: { className?: string }) {
 							cursor={false}
 							content={(props) => (
 								<ChartTooltipContent
-									{...props}
 									labelFormatter={() =>
 										dayjs()
 											.subtract(props.label as number, "days")

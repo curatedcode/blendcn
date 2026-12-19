@@ -1,11 +1,12 @@
+import { cn } from "cn";
 import * as React from "react";
+
 import { ColorMapField } from "#/components/color-field/color-map-field";
 import { formatCssVariable } from "#/components/color-field/helpers";
 import type { allCssVariables } from "#/components/color-field/types";
 import { Label } from "#/components/ui/label";
 import { Separator } from "#/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "#/components/ui/tabs";
-import { cn } from "#/lib/utils";
 
 const categories: { title: string; variables: typeof allCssVariables }[] = [
 	{
@@ -101,7 +102,6 @@ export function ColorMappingSection({ className }: { className?: string }) {
 						key={category.title}
 						value={category.title}
 						className="grid auto-rows-min gap-4 py-4.5 pr-2 md:grid-cols-2 lg:grid-cols-3"
-						forceMount={true}
 						hidden={category.title !== activeTab}
 						aria-hidden={category.title !== activeTab}
 					>

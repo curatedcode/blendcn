@@ -7,6 +7,7 @@ import {
 	Trash2Icon,
 } from "lucide-react";
 import * as React from "react";
+
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -207,10 +208,9 @@ export function WorkspaceSettingsSection({
 										Layout Density
 									</FieldLabel>
 									<ToggleGroup
-										type="single"
 										id="workspace-settings-input-density"
 										variant={"outline"}
-										defaultValue="comfortable"
+										defaultValue={["comfortable"]}
 									>
 										<ToggleGroupItem
 											value="comfortable"
@@ -437,7 +437,7 @@ export function WorkspaceSettingsSection({
 										Dangerous Actions
 									</FieldLabel>
 									<AlertDialog>
-										<AlertDialogTrigger asChild>
+										<AlertDialogTrigger>
 											<Button
 												variant={"destructive"}
 												className="w-fit!"
@@ -491,7 +491,7 @@ function ReminderNudgesField() {
 					max={100}
 					step={5}
 					value={value}
-					onValueChange={setValue}
+					onValueChange={(value) => setValue(value as number[])}
 				/>
 				<span className="text-sm whitespace-nowrap">{value[0]} min</span>
 			</div>

@@ -1,6 +1,7 @@
 /** biome-ignore-all lint/correctness/noChildrenProp: tanstack form */
 
 import { useForm } from "@tanstack/react-form";
+import { cn } from "cn";
 import dayjs from "dayjs";
 import relativeTimePlugin from "dayjs/plugin/relativeTime";
 import {
@@ -13,7 +14,6 @@ import {
 	Trash2Icon,
 } from "lucide-react";
 import * as React from "react";
-import { toast } from "sonner";
 import * as z from "zod";
 import { demoTasks } from "#/components/demo-app/demo-data";
 import {
@@ -86,7 +86,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "#/components/ui/table";
-import { cn } from "#/lib/utils";
+import { toast } from "#/components/ui/toast";
 
 dayjs.extend(relativeTimePlugin);
 
@@ -165,7 +165,7 @@ export function TasksSection({ className }: { className?: string }) {
 				due: getRelativeDueDate(dueDate),
 			};
 			setTasks((prev) => [...prev, newTask]);
-			toast.success("Successfully created task");
+			toast.add({ type: "success", description: "Successfully created task" });
 		},
 	});
 
@@ -186,7 +186,7 @@ export function TasksSection({ className }: { className?: string }) {
 							!open && setTimeout(() => form.reset(), 150)
 						}
 					>
-						<DialogTrigger asChild>
+						<DialogTrigger>
 							<Button variant={"ghost"} size={"icon-sm"} className="-mt-1.5">
 								<span className="sr-only">Add typeof demoTasks</span>
 								<PlusIcon className="size-4" />
@@ -346,10 +346,10 @@ export function TasksSection({ className }: { className?: string }) {
 									/>
 								</FieldGroup>
 								<DialogFooter className="mt-4">
-									<DialogClose asChild>
+									<DialogClose>
 										<Button variant="outline">Cancel</Button>
 									</DialogClose>
-									<DialogClose asChild>
+									<DialogClose>
 										<Button type="submit">Create</Button>
 									</DialogClose>
 								</DialogFooter>
@@ -360,7 +360,7 @@ export function TasksSection({ className }: { className?: string }) {
 			</CardHeader>
 			<CardContent>
 				<AlertDialog>
-					<Accordion type="single" defaultValue={"in-progress"}>
+					<Accordion defaultValue={["in-progress"]}>
 						<TaskAccordionItem
 							value="in-progress"
 							title="In Progress"
@@ -398,7 +398,10 @@ export function TasksSection({ className }: { className?: string }) {
 								onClick={() => {
 									if (!selectedTask) return;
 									deleteTask(selectedTask.id);
-									toast.success("Successfully deleted task");
+									toast.add({
+										type: "success",
+										description: "Successfully deleted task",
+									});
 								}}
 							>
 								Delete
@@ -432,10 +435,7 @@ function TaskAccordionItem({
 
 	return (
 		<AccordionItem value={value}>
-			<AccordionTrigger
-				as="h2"
-				className="flex items-center gap-1.5 text-sm hover:no-underline!"
-			>
+			<AccordionTrigger className="flex items-center gap-1.5 text-sm hover:no-underline!">
 				<div className="flex items-center gap-1.5">
 					<span
 						className="rounded-md px-3 py-0.5 text-neutral-800 uppercase shadow-sm"
@@ -524,7 +524,7 @@ function TaskTableRow({ setSelectedTask, ...task }: TaskTableRowProps) {
 			</TableCell>
 			<TableCell className="w-8">
 				<DropdownMenu>
-					<DropdownMenuTrigger asChild>
+					<DropdownMenuTrigger>
 						<Button variant="ghost" size={"icon-sm"}>
 							<span className="sr-only">Open menu</span>
 							<MoreHorizontalIcon />
@@ -603,7 +603,7 @@ function DatePicker({ value, onChange, ...props }: DatePickerProps) {
 				autoComplete="off"
 			/>
 			<Popover open={open} onOpenChange={setOpen}>
-				<PopoverTrigger asChild>
+				<PopoverTrigger>
 					<Button
 						variant="ghost"
 						className="absolute top-1/2 right-2 size-6 -translate-y-1/2"

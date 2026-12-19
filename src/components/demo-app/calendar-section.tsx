@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import dayjs from "dayjs";
 import relativeTimePlugin from "dayjs/plugin/relativeTime";
 import { CalendarDaysIcon } from "lucide-react";
@@ -12,7 +13,6 @@ import {
 	HoverCardContent,
 	HoverCardTrigger,
 } from "#/components/ui/hover-card";
-import { cn } from "#/lib/utils";
 
 dayjs.extend(relativeTimePlugin);
 
@@ -124,7 +124,7 @@ export function CalendarSection({ className }: { className?: string }) {
 								)}
 							</div>
 							<div className="flex justify-between gap-3">
-								<Button variant={"outline"} asChild>
+								<Button variant={"outline"}>
 									{/** biome-ignore lint/a11y/useValidAnchor: demo link */}
 									<a href="#">
 										<GoogleMeetIcon className="size-4" />
@@ -134,7 +134,7 @@ export function CalendarSection({ className }: { className?: string }) {
 								<div className="flex -space-x-2">
 									{eventToShow.participants.slice(0, 4).map((person) => (
 										<HoverCard key={person.id}>
-											<HoverCardTrigger asChild>
+											<HoverCardTrigger>
 												<Avatar className="hidden border-2 border-background xs:flex">
 													<AvatarImage
 														src={person.avatarUrl}

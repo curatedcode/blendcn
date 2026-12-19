@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type * as React from "react";
+
 import {
 	SidebarGroup,
 	SidebarGroupContent,
@@ -24,7 +25,7 @@ export function NavSecondary({
 				<SidebarMenu>
 					{items.map((item) => (
 						<SidebarMenuItem key={item.title}>
-							<SidebarMenuButton asChild size="sm">
+							<SidebarMenuButton size="sm">
 								<a href={item.url}>
 									<item.icon />
 									<span>{item.title}</span>

@@ -1,5 +1,6 @@
 /** biome-ignore-all lint/a11y/useValidAnchor: demo links */
 import type { LucideIcon } from "lucide-react";
+
 import {
 	SidebarMenu,
 	SidebarMenuButton,
@@ -19,7 +20,7 @@ export function NavMain({
 		<SidebarMenu>
 			{items.map((item) => (
 				<SidebarMenuItem key={item.title}>
-					<SidebarMenuButton asChild isActive={item.isActive}>
+					<SidebarMenuButton isActive={item.isActive}>
 						<a href="#">
 							<item.icon />
 							<span>{item.title}</span>
