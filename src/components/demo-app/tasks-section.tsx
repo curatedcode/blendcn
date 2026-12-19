@@ -186,12 +186,19 @@ export function TasksSection({ className }: { className?: string }) {
 							!open && setTimeout(() => form.reset(), 150)
 						}
 					>
-						<DialogTrigger>
-							<Button variant={"ghost"} size={"icon-sm"} className="-mt-1.5">
-								<span className="sr-only">Add typeof demoTasks</span>
-								<PlusIcon className="size-4" />
-							</Button>
-						</DialogTrigger>
+						<DialogTrigger
+							render={({ className, ...props }) => (
+								<Button
+									variant={"ghost"}
+									size={"icon-sm"}
+									className={cn(className, "-mt-1.5")}
+									{...props}
+								>
+									<span className="sr-only">Add typeof demoTasks</span>
+									<PlusIcon className="size-4" />
+								</Button>
+							)}
+						></DialogTrigger>
 						<DialogContent>
 							<DialogHeader>
 								<DialogTitle>New typeof demoTasks</DialogTitle>
@@ -346,12 +353,20 @@ export function TasksSection({ className }: { className?: string }) {
 									/>
 								</FieldGroup>
 								<DialogFooter className="mt-4">
-									<DialogClose>
-										<Button variant="outline">Cancel</Button>
-									</DialogClose>
-									<DialogClose>
-										<Button type="submit">Create</Button>
-									</DialogClose>
+									<DialogClose
+										render={(props) => (
+											<Button variant="outline" {...props}>
+												Cancel
+											</Button>
+										)}
+									/>
+									<DialogClose
+										render={(props) => (
+											<Button type="submit" {...props}>
+												Create
+											</Button>
+										)}
+									/>
 								</DialogFooter>
 							</form>
 						</DialogContent>
@@ -524,12 +539,14 @@ function TaskTableRow({ setSelectedTask, ...task }: TaskTableRowProps) {
 			</TableCell>
 			<TableCell className="w-8">
 				<DropdownMenu>
-					<DropdownMenuTrigger>
-						<Button variant="ghost" size={"icon-sm"}>
-							<span className="sr-only">Open menu</span>
-							<MoreHorizontalIcon />
-						</Button>
-					</DropdownMenuTrigger>
+					<DropdownMenuTrigger
+						render={(props) => (
+							<Button {...props} variant="ghost" size={"icon-sm"}>
+								<span className="sr-only">Open menu</span>
+								<MoreHorizontalIcon />
+							</Button>
+						)}
+					></DropdownMenuTrigger>
 					<DropdownMenuContent>
 						<DropdownMenuItem>
 							<PencilIcon />
@@ -603,15 +620,21 @@ function DatePicker({ value, onChange, ...props }: DatePickerProps) {
 				autoComplete="off"
 			/>
 			<Popover open={open} onOpenChange={setOpen}>
-				<PopoverTrigger>
-					<Button
-						variant="ghost"
-						className="absolute top-1/2 right-2 size-6 -translate-y-1/2"
-					>
-						<CalendarIcon className="size-3.5" />
-						<span className="sr-only">Select date</span>
-					</Button>
-				</PopoverTrigger>
+				<PopoverTrigger
+					render={({ className, ...props }) => (
+						<Button
+							{...props}
+							variant="ghost"
+							className={cn(
+								className,
+								"absolute top-1/2 right-2 size-6 -translate-y-1/2",
+							)}
+						>
+							<CalendarIcon className="size-3.5" />
+							<span className="sr-only">Select date</span>
+						</Button>
+					)}
+				/>
 				<PopoverContent
 					className="w-auto overflow-hidden p-0"
 					align="end"

@@ -1,7 +1,7 @@
+import { cn } from "cn";
 import { CheckIcon, ClipboardIcon } from "lucide-react";
 import * as React from "react";
 import { z } from "zod/v4";
-
 import { useColorContext } from "#/components/color-context";
 import { Button } from "#/components/ui/button";
 import {
@@ -114,14 +114,20 @@ export function ThemeExportDialog() {
 			}}
 		>
 			<div className="rounded-md bg-muted">
-				<DialogTrigger>
-					<Button
-						variant={"outline"}
-						className="w-48 bg-background hover:bg-[color-mix(in_oklab,var(--color-background)_96%,#000)] dark:border-input/80 dark:bg-input/30 hover:dark:bg-input/50"
-					>
-						Export Theme
-					</Button>
-				</DialogTrigger>
+				<DialogTrigger
+					render={({ className, ...props }) => (
+						<Button
+							{...props}
+							variant={"outline"}
+							className={cn(
+								className,
+								"w-48 bg-background hover:bg-[color-mix(in_oklab,var(--color-background)_96%,#000)] dark:border-input/80 dark:bg-input/30 hover:dark:bg-input/50",
+							)}
+						>
+							Export Theme
+						</Button>
+					)}
+				></DialogTrigger>
 			</div>
 			<DialogContent className="max-h-[calc(100%-0.5rem)] max-w-[calc(100%-0.5rem)] overflow-y-auto px-3 py-6 sm:max-w-5xl md:max-h-[calc(100%-2rem)] md:p-6 md:pt-6">
 				<DialogHeader>

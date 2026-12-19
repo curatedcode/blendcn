@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import {
 	InfoIcon,
 	MinusIcon,
@@ -7,7 +8,6 @@ import {
 	Trash2Icon,
 } from "lucide-react";
 import * as React from "react";
-
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -437,15 +437,18 @@ export function WorkspaceSettingsSection({
 										Dangerous Actions
 									</FieldLabel>
 									<AlertDialog>
-										<AlertDialogTrigger>
-											<Button
-												variant={"destructive"}
-												className="w-fit!"
-												size={"sm"}
-											>
-												Delete workspace
-											</Button>
-										</AlertDialogTrigger>
+										<AlertDialogTrigger
+											render={({ className, ...props }) => (
+												<Button
+													{...props}
+													variant={"destructive"}
+													className={cn(className, "w-fit!")}
+													size={"sm"}
+												>
+													Delete workspace
+												</Button>
+											)}
+										></AlertDialogTrigger>
 										<AlertDialogContent>
 											<AlertDialogHeader>
 												<AlertDialogTitle>

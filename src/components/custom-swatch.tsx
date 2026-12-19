@@ -133,12 +133,19 @@ export const CustomSwatch = ({
 							<div className="flex w-32 items-center gap-1.5">
 								<span>Alpha color</span>
 								<Popover modal>
-									<PopoverTrigger>
-										<Button variant="ghost" size={"icon"} className="size-7">
-											<InfoIcon className="size-3.5" />
-											<span className="sr-only">Learn more</span>
-										</Button>
-									</PopoverTrigger>
+									<PopoverTrigger
+										render={({ className, ...props }) => (
+											<Button
+												variant="ghost"
+												size={"icon"}
+												className={cn("size-7", className)}
+												{...props}
+											>
+												<InfoIcon className="size-3.5" />
+												<span className="sr-only">Learn more</span>
+											</Button>
+										)}
+									/>
 									<PopoverContent
 										side="top"
 										align="center"
@@ -221,34 +228,41 @@ const CopyButton = ({
 			onOpenChange={(open) => setState({ open })}
 			open={state.open}
 		>
-			<TooltipTrigger>
-				<Button
-					variant="ghost"
-					ref={ref}
-					className={cn("w-fit px-1.5 select-auto sm:px-3", className)}
-					onClick={(event) => {
-						onClick?.(event);
-						const originalDefaultPrevented = event.defaultPrevented;
+			<TooltipTrigger
+				render={({ className: classNameInner, ...innerProps }) => (
+					<Button
+						variant="ghost"
+						ref={ref}
+						className={cn(
+							"w-fit px-1.5 select-auto sm:px-3",
+							classNameInner,
+							className,
+						)}
+						onClick={(event) => {
+							onClick?.(event);
+							const originalDefaultPrevented = event.defaultPrevented;
 
-						// Prevent tooltip closing on click
-						event.preventDefault();
-						const text = ref.current?.textContent;
+							// Prevent tooltip closing on click
+							event.preventDefault();
+							const text = ref.current?.textContent;
 
-						if (text) {
-							setState({
-								open: true,
-								text: "Copied",
-							});
+							if (text) {
+								setState({
+									open: true,
+									text: "Copied",
+								});
 
-							if (!originalDefaultPrevented) {
-								copyToClipboard(text);
+								if (!originalDefaultPrevented) {
+									copyToClipboard(text);
+								}
 							}
-						}
-					}}
-					size={"sm"}
-					{...props}
-				/>
-			</TooltipTrigger>
+						}}
+						size={"sm"}
+						{...props}
+						{...innerProps}
+					/>
+				)}
+			/>
 			<TooltipContent>{state.text}</TooltipContent>
 		</Tooltip>
 	);
