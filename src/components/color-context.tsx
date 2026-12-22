@@ -65,27 +65,33 @@ export function ColorContextProvider({ children }: ColorContextProviderProps) {
 	const [lightAccentValue, setLightAccentValue] = useSessionStorage(
 		"colors/light/accent",
 		"#1B115B",
+		{ initializeWithValue: false },
 	);
 	const [lightGrayValue, setLightGrayValue] = useSessionStorage(
 		"colors/light/gray",
 		"#8B8D98",
+		{ initializeWithValue: false },
 	);
 	const [lightBgValue, setLightBgValue] = useSessionStorage(
 		"colors/light/background",
 		"#FFFFFF",
+		{ initializeWithValue: false },
 	);
 
 	const [darkAccentValue, setDarkAccentValue] = useSessionStorage(
 		"colors/dark/accent",
 		"#1B115B",
+		{ initializeWithValue: false },
 	);
 	const [darkGrayValue, setDarkGrayValue] = useSessionStorage(
 		"colors/dark/gray",
 		"#8B8D98",
+		{ initializeWithValue: false },
 	);
 	const [darkBgValue, setDarkBgValue] = useSessionStorage(
 		"colors/dark/background",
 		"#111111",
+		{ initializeWithValue: false },
 	);
 
 	const lightModeResult = React.useMemo(
