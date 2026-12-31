@@ -19,10 +19,7 @@ import { useFieldContext } from "#/integrations/tanstack-form/context";
 type SelectFieldProps = {
 	items: { value: string; label: string }[];
 	className?: string;
-} & Omit<
-	ComponentProps<typeof Select>,
-	"name" | "value" | "defaultValue" | "onChange" | "onBlur"
-> & {
+} & Omit<ComponentProps<typeof Select>, "name" | "value" | "defaultValue"> & {
 		label: string;
 		description?: string;
 	};

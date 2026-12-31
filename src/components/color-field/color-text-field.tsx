@@ -143,7 +143,7 @@ export function ColorTextField({
 					placeholder={"Enter a color"}
 					type="text"
 					value={inputValue}
-					className="w-full bg-background pl-9 text-sm placeholder:normal-case"
+					className="h-9 w-full rounded-md border-border bg-muted pl-9 text-sm placeholder:normal-case dark:border-input dark:bg-muted"
 				/>
 				<div className="absolute top-1/2 left-0 flex size-9 -translate-y-1/2 items-center pl-2">
 					<div className="relative size-6">
@@ -176,7 +176,7 @@ export function ColorTextField({
 							placeholder="Select color"
 						/>
 						<div
-							className="pointer-events-none absolute inset-0 rounded-md border border-border transition-colors"
+							className="pointer-events-none absolute inset-0 rounded-sm border border-border transition-colors"
 							style={{ backgroundColor: color.rawColor }}
 							role="presentation"
 							aria-hidden="true"

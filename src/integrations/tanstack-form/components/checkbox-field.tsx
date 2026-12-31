@@ -11,7 +11,7 @@ import { useFieldContext } from "#/integrations/tanstack-form/context";
 
 type CheckboxFieldProps = Omit<
 	ComponentProps<typeof Checkbox>,
-	"name" | "value" | "defaultValue" | "onChange" | "onBlur"
+	"name" | "value" | "defaultValue"
 > & {
 	label: string;
 	description?: string;
@@ -21,6 +21,7 @@ export function CheckboxField({
 	label,
 	description,
 	id: providedId,
+	className,
 	...props
 }: CheckboxFieldProps) {
 	const field = useFieldContext<boolean>();
@@ -31,26 +32,41 @@ export function CheckboxField({
 	const isInvalid = meta.isTouched && !meta.isValid;
 
 	return (
-		<Field data-invalid={isInvalid}>
-			<FieldLabel htmlFor={id}>{label}</FieldLabel>
-
-			<Checkbox
-				{...props}
-				id={id}
-				name={field.name}
-				checked={field.state.value}
-				onBlur={field.handleBlur}
-				onCheckedChange={(e) => field.handleChange(e)}
-				aria-invalid={isInvalid}
-				aria-describedby={
-					[
-						description ? `${id}-description` : null,
-						isInvalid ? `${id}-error` : null,
-					]
-						.filter(Boolean)
-						.join(" ") || undefined
-				}
-			/>
+		<Field
+			data-invalid={isInvalid}
+			className={typeof className === "string" ? className : ""}
+		>
+			<div className="flex gap-3">
+				<Checkbox
+					{...props}
+					id={id}
+					name={field.name}
+					checked={field.state.value}
+					className="rounded-sm"
+					onBlur={(e) => {
+						if (props.onBlur) {
+							props.onBlur(e);
+						}
+						field.handleBlur();
+					}}
+					onCheckedChange={(checked, event) => {
+						if (props.onCheckedChange) {
+							props.onCheckedChange(checked, event);
+						}
+						field.handleChange(checked === true);
+					}}
+					aria-invalid={isInvalid}
+					aria-describedby={
+						[
+							description ? `${id}-description` : null,
+							isInvalid ? `${id}-error` : null,
+						]
+							.filter(Boolean)
+							.join(" ") || undefined
+					}
+				/>
+				<FieldLabel htmlFor={id}>{label}</FieldLabel>
+			</div>
 
 			{description && (
 				<FieldDescription id={`${id}-description`}>

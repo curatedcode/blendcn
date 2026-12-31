@@ -12,7 +12,7 @@ import { useFieldContext } from "#/integrations/tanstack-form/context";
 
 type InputFieldProps = Omit<
 	ComponentProps<typeof Input>,
-	"name" | "value" | "defaultValue" | "onChange" | "onBlur"
+	"name" | "value" | "defaultValue"
 > & {
 	label: string;
 	description?: string;
@@ -40,8 +40,18 @@ export function InputField({
 				id={id}
 				name={field.name}
 				value={field.state.value}
-				onBlur={field.handleBlur}
-				onChange={(e) => field.handleChange(e.target.value)}
+				onBlur={(e) => {
+					if (props.onBlur) {
+						props.onBlur(e);
+					}
+					field.handleBlur();
+				}}
+				onChange={(e) => {
+					if (props.onChange) {
+						props.onChange(e);
+					}
+					field.handleChange(e.target.value);
+				}}
 				aria-invalid={isInvalid}
 				aria-describedby={
 					[

@@ -13,7 +13,7 @@ import {
 	DialogTrigger,
 } from "#/components/ui/dialog";
 import { FieldGroup } from "#/components/ui/field";
-import { toast } from "#/components/ui/toast";
+import { Toaster, toast } from "#/components/ui/toast";
 import { useCopyToClipboard } from "#/hooks/use-copy-to-clipboard";
 import { useAppForm } from "#/integrations/tanstack-form/form";
 import {
@@ -50,9 +50,15 @@ const defaultFormValues: z.infer<typeof formSchema> = {
 	includeScrollbarStyling: true,
 };
 
-export function ThemeExportDialog() {
+export function ThemeExport() {
 	const { paletteMappings } = useColorContext();
 	const { copyToClipboard, isCopied } = useCopyToClipboard({ timeout: 1000 });
+
+	const mediaQueryCheckboxRef = React.useRef<HTMLSpanElement | null>(null);
+
+	const [toastIdsCreated, setToastIdsCreated] = React.useState<string[]>([]);
+
+	const [isInitialOpen, setIsInitialOpen] = React.useState(true);
 
 	const [cssOutput, setCssOutput] = React.useState(
 		generateUserColorsCss({
@@ -84,59 +90,72 @@ export function ThemeExportDialog() {
 				setCssOutput(cssOutput);
 			} catch (error) {
 				console.error("CSS generation failed:", error);
-				toast.add({
+				const toastId = toast.add({
 					type: "error",
 					description: "Unable to generate CSS. Please try again.",
 				});
-			}
-
-			if (values.colorFormat === "oklch" && values.includeSupportsMediaQuery) {
-				toast.add({
-					type: "info",
-					description:
-						"Omitting @supports media query because color format is already oklch.",
+				setToastIdsCreated((v) => {
+					v.push(toastId);
+					return v;
 				});
 			}
+
+			setIsInitialOpen(false);
 		},
-		[paletteMappings],
+		[paletteMappings, isInitialOpen],
 	);
+
+	const closeAllToasts = React.useCallback(() => {
+		for (const id of toastIdsCreated) {
+			toast.close(id);
+		}
+		setToastIdsCreated([]);
+	}, [toastIdsCreated]);
 
 	const form = useAppForm({
 		defaultValues: defaultFormValues,
-		validators: { onBlur: formSchema },
-		onSubmit: ({ value }) => onSubmit(value),
+		validators: { onChange: formSchema },
+		listeners: {
+			onChange: ({ formApi }) => {
+				onSubmit(formApi.state.values);
+			},
+		},
 	});
 
 	return (
 		<Dialog
 			onOpenChange={(open) => {
-				if (open) onSubmit(formSchema.parse(form.state.values));
+				if (open) {
+					onSubmit(formSchema.parse(form.state.values));
+				} else {
+					setIsInitialOpen(true);
+					closeAllToasts();
+				}
 			}}
 		>
-			<div className="rounded-md bg-muted">
-				<DialogTrigger
-					render={({ className, ...props }) => (
-						<Button
-							{...props}
-							variant={"outline"}
-							className={cn(
-								className,
-								"w-48 bg-background hover:bg-[color-mix(in_oklab,var(--color-background)_96%,#000)] dark:border-input/80 dark:bg-input/30 hover:dark:bg-input/50",
-							)}
-						>
-							Export Theme
-						</Button>
-					)}
-				></DialogTrigger>
-			</div>
-			<DialogContent className="max-h-[calc(100%-0.5rem)] max-w-[calc(100%-0.5rem)] overflow-y-auto px-3 py-6 sm:max-w-5xl md:max-h-[calc(100%-2rem)] md:p-6 md:pt-6">
+			<DialogTrigger
+				render={({ className, ...props }) => (
+					<Button
+						{...props}
+						variant={"outline"}
+						className={cn(
+							className,
+							"h-9 w-44 rounded-md border-transparent bg-black text-white hover:bg-black/85 hover:text-white dark:border-transparent dark:bg-white dark:text-black hover:dark:bg-white/85 hover:dark:text-black",
+						)}
+					>
+						Export Theme
+					</Button>
+				)}
+			></DialogTrigger>
+			<DialogContent className="max-h-[calc(100vh-0.5rem)] max-w-[calc(100vw-0.5rem)] px-3 py-6 sm:max-w-6xl md:max-h-[calc(100vh-2rem)] md:p-6 md:pt-6">
+				<Toaster />
 				<DialogHeader>
 					<DialogTitle>Export Theme Palette</DialogTitle>
 					<DialogDescription>
 						Copy your generated theme variables in the format you prefer
 					</DialogDescription>
 				</DialogHeader>
-				<div className="grid w-full grid-cols-1 gap-3 md:grid-cols-3 md:items-center">
+				<div className="grid max-h-full w-full grid-cols-1 gap-3 overflow-y-scroll md:grid-cols-3">
 					<form
 						onSubmit={(e) => {
 							e.preventDefault();
@@ -144,37 +163,59 @@ export function ThemeExportDialog() {
 						}}
 						className="flex flex-col gap-6"
 					>
-						<FieldGroup className="flex flex-col gap-3">
-							<div className="flex flex-col gap-3">
-								<h2 className="text-base font-medium">Theme Behavior</h2>
-								<div className="ml-0.75 flex flex-col gap-3 border-l py-1 pl-2">
-									<form.AppField
-										name="theme"
-										children={(field) => (
-											<field.RadioGroupField
-												label="Theme Scope"
-												items={[
-													{ value: "light", label: "Light" },
-													{ value: "dark", label: "Dark" },
-													{ value: "both", label: "Both" },
-												]}
-											/>
-										)}
-									/>
-									<form.AppField
-										name="darkModeVariant"
-										children={(field) => (
-											<field.SelectField
-												label="Dark Mode Strategy"
-												items={supportedDarkVariants.map((v) => v)}
-												className="w-35"
-											/>
-										)}
-									/>
+						<FieldGroup className="flex flex-col gap-2">
+							<h2 className="text-base font-medium">Theme Behavior</h2>
+							<div className="ml-0.75 flex flex-col gap-4 border-l py-1 pl-2">
+								<form.AppField
+									name="theme"
+									children={(field) => (
+										<field.RadioGroupField
+											label="Theme Scope"
+											items={[
+												{ value: "light", label: "Light" },
+												{ value: "dark", label: "Dark" },
+												{ value: "both", label: "Both" },
+											]}
+										/>
+									)}
+								/>
+								<form.AppField
+									name="darkModeVariant"
+									children={(field) => (
+										<field.RadioGroupField
+											label="Dark Mode Strategy"
+											items={supportedDarkVariants.map((v) => v)}
+										/>
+									)}
+								/>
+								<div className="flex flex-col gap-2">
+									<h3 className="">Optional Styling</h3>
 									<form.AppField
 										name="includeSupportsMediaQuery"
+										listeners={{
+											onChange: ({ fieldApi, value: checked }) => {
+												if (!checked) return;
+												if (
+													fieldApi.form.state.values.colorFormat === "oklch"
+												) {
+													fieldApi.form.setFieldValue("colorFormat", "hex");
+													const toastId = toast.add({
+														type: "info",
+														description:
+															"Color Format reset to HEX. 'Include Supports Media Query' already handles OKLCH compatibility",
+													});
+													setToastIdsCreated((v) => {
+														v.push(toastId);
+														return v;
+													});
+												}
+											},
+										}}
 										children={(field) => (
-											<field.CheckboxField label="Include Supports Media Query" />
+											<field.CheckboxField
+												ref={mediaQueryCheckboxRef}
+												label="Include Supports Media Query"
+											/>
 										)}
 									/>
 									<form.AppField
@@ -192,30 +233,54 @@ export function ThemeExportDialog() {
 								</div>
 							</div>
 						</FieldGroup>
-						<FieldGroup className="flex flex-col gap-3">
+						<FieldGroup className="flex flex-col gap-2">
 							<h2 className="text-base font-medium">Color Output</h2>
-							<div className="ml-0.75 flex flex-col gap-3 border-l py-1 pl-2">
+							<div className="ml-0.75 flex flex-col gap-4 border-l py-1 pl-2">
 								<form.AppField
 									name="colorFormat"
+									listeners={{
+										onChange: ({ fieldApi, value }) => {
+											if (value !== "oklch") return;
+											if (
+												fieldApi.form.state.values.includeSupportsMediaQuery
+											) {
+												fieldApi.form.setFieldValue(
+													"includeSupportsMediaQuery",
+													false,
+												);
+												const toastId = toast.add({
+													type: "info",
+													description:
+														"'Include Supports Media Query' disabled. Color Format already applies OKLCH colors directly",
+												});
+												setToastIdsCreated((v) => {
+													v.push(toastId);
+													return v;
+												});
+											}
+										},
+									}}
 									children={(field) => (
-										<field.SelectField
-											label="colorFormat"
+										<field.RadioGroupField
+											label="Color Format"
 											items={supportedColorFormats.map((v) => v)}
-											className="w-35"
 										/>
 									)}
 								/>
-								<form.AppField
-									name="uppercaseHex"
-									children={(field) => (
-										<field.CheckboxField label="Uppercase Hex" />
-									)}
-								/>
+								<div className="flex flex-col gap-2">
+									<h3 className="">Optional Styling</h3>
+									<form.AppField
+										name="uppercaseHex"
+										children={(field) => (
+											<field.CheckboxField label="Uppercase Hex" />
+										)}
+									/>
+								</div>
 							</div>
 						</FieldGroup>
-						<FieldGroup className="flex flex-col gap-3">
+						<FieldGroup className="flex flex-col gap-2">
 							<h2 className="text-base font-medium">Formatting</h2>
-							<div className="ml-0.75 flex flex-col gap-3 border-l py-1 pl-2">
+							<div className="ml-0.75 flex flex-col gap-4 border-l py-1 pl-2">
 								<form.AppField
 									name="indentation.type"
 									children={(field) => (
@@ -244,7 +309,7 @@ export function ThemeExportDialog() {
 						</FieldGroup>
 					</form>
 					{cssOutput && (
-						<div className="relative col-span-2 size-full max-h-[calc(100vh-20rem)] min-w-0 font-mono text-white md:max-w-[calc(100%-1.5rem)] dark:text-black">
+						<div className="relative col-span-2 size-full max-h-[calc(100vh-20rem)] min-w-0 font-mono text-white md:max-h-[calc(100vh-8rem)] md:max-w-[calc(100%-1.5rem)] md:pt-2 dark:text-black">
 							<Button
 								onClick={() => copyToClipboard(cssOutput)}
 								size="sm"
@@ -262,7 +327,7 @@ export function ThemeExportDialog() {
 									</>
 								)}
 							</Button>
-							<div className="size-full max-h-[calc(100vh-20rem)] overflow-auto overscroll-x-contain rounded-sm bg-black dark:bg-zinc-200">
+							<div className="size-full max-h-[calc(100vh-20rem)] overflow-y-auto overscroll-x-contain rounded-sm bg-black md:max-h-[calc(100vh-8rem)] dark:bg-zinc-200">
 								<pre className="p-4">
 									<code className="block whitespace-pre">{cssOutput}</code>
 								</pre>

@@ -7,16 +7,15 @@ import {
 	Dialog,
 	DialogClose,
 	DialogContent,
-	DialogDescription,
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
 } from "#/components/ui/dialog";
 import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from "#/components/ui/popover";
+	HoverCard,
+	HoverCardContent,
+	HoverCardTrigger,
+} from "#/components/ui/hover-card";
 import { Separator } from "#/components/ui/separator";
 import {
 	Tooltip,
@@ -46,144 +45,127 @@ export const CustomSwatch = ({
 	className,
 }: CustomSwatchProps) => {
 	const contentRef = React.useRef<HTMLDivElement | null>(null);
-	const friendlyScaleName = `${scale.charAt(0).toUpperCase() + scale.slice(1)}`;
-	const friendlyColorName = `${friendlyScaleName} ${step}`;
+	const casedScale = `${scale.charAt(0).toUpperCase() + scale.slice(1)}`;
+	const casedColor = `${casedScale} ${step}`;
 	const isGray = ["gray", "mauve", "slate", "sage", "olive", "sand"].includes(
 		scale,
 	);
 
 	return (
-		<Dialog>
-			<DialogTrigger
-				className={cn(["h-16 md:size-20", className])}
-				style={{ background: cssVariable }}
-			>
-				<div className="sr-only">
-					{scale} {step}
-				</div>
-			</DialogTrigger>
-			<DialogContent
-				ref={contentRef}
-				showCloseButton={false}
-				// onOpenAutoFocus={(event) => {
-				// 	event.preventDefault();
-				// 	contentRef.current?.focus();
-				// }}
-				className="max-h-[calc(100%-2rem)] overflow-x-hidden overflow-y-auto px-2 pt-7.5 sm:px-6 sm:pt-6"
-			>
-				<DialogHeader className="sr-only">
-					<DialogTitle>
+		<div
+			className={cn(
+				"flex min-h-16 w-full border border-transparent transition-colors hover:border-black/30 md:min-h-28 hover:dark:border-white/30",
+				className,
+			)}
+			style={{
+				background: cssVariable,
+			}}
+		>
+			<Dialog>
+				<DialogTrigger className="size-full bg-transparent">
+					<div className="sr-only">
 						{scale} {step}
-					</DialogTitle>
-					<DialogDescription>
-						Color swatch for {scale} {step}{" "}
-					</DialogDescription>
-				</DialogHeader>
-				<div className="relative text-sm">
-					<div
-						className="h-60 w-full border"
-						style={{ backgroundColor: cssVariable }}
-					/>
-					<h3 className="mt-4 mb-3.5 text-base font-semibold">
-						{friendlyColorName}
-					</h3>
-					<div className="flex flex-col gap-1.5">
-						<div className="flex flex-col gap-1.5 sm:flex-row">
-							<span className="w-32 font-medium">Usage</span>
-							<div className="mb-1 xs:mb-0">
+					</div>
+				</DialogTrigger>
+				<DialogContent
+					ref={contentRef}
+					showCloseButton={false}
+					// onOpenAutoFocus={(event) => {
+					// 	event.preventDefault();
+					// 	contentRef.current?.focus();
+					// }}
+					className="overflow-y-auto px-3 pt-7.5 sm:max-w-fit sm:px-6 sm:pt-6"
+				>
+					<DialogHeader>
+						<DialogTitle>{casedColor}</DialogTitle>
+					</DialogHeader>
+					<div className="relative text-sm">
+						<div
+							className="mb-4 h-60 w-full border"
+							style={{ backgroundColor: cssVariable }}
+						/>
+						<div className="flex flex-col gap-1.5">
+							<div className="flex flex-col gap-1.5 sm:flex-row">
+								<span className="w-32 font-medium">Usage</span>
+								<div className="mb-1 xs:mb-0">
+									<span>
+										{["1", "2"].includes(step) && "Backgrounds"}
+										{["3", "4", "5"].includes(step) && "Interactive components"}
+										{["6", "7"].includes(step) && "Borders and separators"}
+										{["8"].includes(step) &&
+											isGray &&
+											"Borders, focus rings, disabled text"}
+										{["8"].includes(step) && !isGray && "Borders, focus rings"}
+										{["9", "10"].includes(step) &&
+											isGray &&
+											"Solid backgrounds, disabled text"}
+										{["9", "10"].includes(step) &&
+											!isGray &&
+											"Solid backgrounds, buttons"}
+										{["11"].includes(step) && "Secondary text, links"}
+										{["12"].includes(step) && "High-contrast text"}
+									</span>
+								</div>
+							</div>
+							<div className="flex flex-col gap-1.5 sm:flex-row">
+								<span className="w-32 font-medium">Pairs with</span>
 								<span>
-									{["1", "2"].includes(step) && "Backgrounds"}
-									{["3", "4", "5"].includes(step) && "Interactive components"}
-									{["6", "7"].includes(step) && "Borders and separators"}
-									{["8"].includes(step) &&
-										isGray &&
-										"Borders, focus rings, disabled text"}
-									{["8"].includes(step) && !isGray && "Borders, focus rings"}
+									{" "}
+									{["1", "2"].includes(step) && "Steps 11, 12 text"}
+									{["3"].includes(step) && "Steps 11 labels, Step 12 text"}
+									{["4"].includes(step) && "Steps 11, 12 labels"}
+									{["5"].includes(step) && "Step 12 labels"}
+									{["6", "7", "8"].includes(step) && "Steps 1-5 backgrounds"}
 									{["9", "10"].includes(step) &&
-										isGray &&
-										"Solid backgrounds, disabled text"}
-									{["9", "10"].includes(step) &&
-										!isGray &&
-										"Solid backgrounds, buttons"}
-									{["11"].includes(step) && "Secondary text, links"}
-									{["12"].includes(step) && "High-contrast text"}
+										(brightColors.includes(scale) ? "Dark text" : "White text")}
+									{["11", "12"].includes(step) && "Background colors"}
 								</span>
 							</div>
-						</div>
-						<div className="flex flex-col gap-1.5 sm:flex-row">
-							<span className="w-32 font-medium">Pairs with</span>
-							<span>
-								{" "}
-								{["1", "2"].includes(step) && "Steps 11, 12 text"}
-								{["3"].includes(step) && "Steps 11 labels, Step 12 text"}
-								{["4"].includes(step) && "Steps 11, 12 labels"}
-								{["5"].includes(step) && "Step 12 labels"}
-								{["6", "7", "8"].includes(step) && "Steps 1-5 backgrounds"}
-								{["9", "10"].includes(step) &&
-									(brightColors.includes(scale) ? "Dark text" : "White text")}
-								{["11", "12"].includes(step) && "Background colors"}
-							</span>
-						</div>
-						<Separator className="my-2" />
-						<div className="flex flex-col gap-0.5 md:flex-row md:items-center">
-							<span className="w-32">Solid color</span>
-							<CopyButton>{formatOklch(solidColor)}</CopyButton>
-						</div>
-						<div className="flex flex-col gap-0.5 md:flex-row md:items-center">
-							<div className="flex w-32 items-center gap-1.5">
-								<span>Alpha color</span>
-								<Popover modal>
-									<PopoverTrigger
-										render={({ className, ...props }) => (
-											<Button
-												variant="ghost"
-												size={"icon"}
-												className={cn("size-7", className)}
-												{...props}
-											>
-												<InfoIcon className="size-3.5" />
-												<span className="sr-only">Learn more</span>
-											</Button>
-										)}
-									/>
-									<PopoverContent
-										side="top"
-										align="center"
-										className="flex w-95 flex-col gap-3"
-									>
-										<p className="mb-1">
-											Alpha color is a translucent color that achieves the same
-											look against a neutral background. Alpha colors are used
-											for elements that need to retain contrast when overlayed
-											over different backgrounds.
-										</p>
-										<p>
-											The alphas are designed against white background in light
-											mode and Gray 1 in dark mode.
-										</p>
-									</PopoverContent>
-								</Popover>
+							<Separator className="my-2" />
+							<div className="flex flex-col gap-0.5 md:flex-row md:items-center">
+								<span className="w-29.5 font-medium">Solid color</span>
+								<CopyButton>{formatOklch(solidColor)}</CopyButton>
 							</div>
-							<CopyButton className="-mt-1 md:mt-0">
-								{formatOklch(alphaColor)}
-							</CopyButton>
+							<div className="flex flex-col gap-0.5 md:flex-row md:items-center">
+								<div className="flex w-29.5 items-center gap-1.5">
+									<span className="font-medium">Alpha color</span>
+									<HoverCard>
+										<HoverCardTrigger delay={150}>
+											<InfoIcon className="size-3.5" />
+											<span className="sr-only">Learn more</span>
+										</HoverCardTrigger>
+										<HoverCardContent
+											side="top"
+											className="flex w-95 flex-col gap-3"
+										>
+											<p className="mb-1">
+												Alpha color is a translucent color that achieves the
+												same look against a neutral background. Alpha colors are
+												used for elements that need to retain contrast when
+												overlayed over different backgrounds.
+											</p>
+											<p>
+												The alphas are designed against white background in
+												light mode and Gray 1 in dark mode.
+											</p>
+										</HoverCardContent>
+									</HoverCard>
+								</div>
+								<CopyButton className="-mt-1 md:mt-0">
+									{formatOklch(alphaColor)}
+								</CopyButton>
+							</div>
 						</div>
 					</div>
-				</div>
-				<DialogClose className="absolute top-2 right-2 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4">
-					<XIcon />
-					<span className="sr-only">Close</span>
-				</DialogClose>
-			</DialogContent>
-		</Dialog>
+					<DialogClose className="absolute top-4 right-4 opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none">
+						<XIcon className="size-5" />
+						<span className="sr-only">Close</span>
+					</DialogClose>
+				</DialogContent>
+			</Dialog>
+		</div>
 	);
 };
-
-interface CopyButtonState {
-	open: boolean;
-	text: "Click to copy" | "Copied";
-	timeout: ReturnType<typeof setTimeout> | null;
-}
 
 const CopyButton = ({
 	onClick,
@@ -192,78 +174,44 @@ const CopyButton = ({
 }: React.ComponentPropsWithoutRef<typeof Button>) => {
 	const ref = React.useRef<HTMLButtonElement>(null);
 	const { copyToClipboard } = useCopyToClipboard();
-	const [state, setState] = React.useReducer(
-		(
-			prevState: CopyButtonState,
-			newState: Partial<CopyButtonState>,
-		): CopyButtonState => {
-			// Start a timeout to change the text when tooltip is closed
-			if (newState.open === false) {
-				newState.timeout = setTimeout(() => {
-					setState({
-						text: "Click to copy",
-						timeout: null,
-					});
-				}, 1000);
-			}
+	const [open, setOpen] = React.useState(false);
+	const [text, setText] = React.useState("Copy");
 
-			// Clear a previous timeout when tooltip state changes
-			if (prevState.timeout) {
-				clearTimeout(prevState.timeout);
-				prevState.timeout = null;
-			}
-
-			return { ...prevState, ...newState };
-		},
-		{
-			open: false,
-			text: "Click to copy",
-			timeout: null,
-		},
-	);
+	function trigger() {
+		setText("Copied");
+		setTimeout(() => {
+			setOpen(false);
+			setText("Copy");
+		}, 1000);
+	}
 
 	return (
-		<Tooltip
-			disableHoverablePopup
-			onOpenChange={(open) => setState({ open })}
-			open={state.open}
-		>
+		<Tooltip onOpenChange={setOpen} open={open}>
 			<TooltipTrigger
-				render={({ className: classNameInner, ...innerProps }) => (
-					<Button
-						variant="ghost"
-						ref={ref}
-						className={cn(
-							"w-fit px-1.5 select-auto sm:px-3",
-							classNameInner,
-							className,
-						)}
-						onClick={(event) => {
-							onClick?.(event);
-							const originalDefaultPrevented = event.defaultPrevented;
+				ref={ref}
+				className={cn(
+					"w-fit px-1.5 text-blue-900 select-auto sm:px-3",
+					className,
+				)}
+				onClick={(event) => {
+					onClick?.(event);
+					const originalDefaultPrevented = event.defaultPrevented;
 
-							// Prevent tooltip closing on click
-							event.preventDefault();
-							const text = ref.current?.textContent;
+					event.preventDefault();
+					const text = ref.current?.textContent;
+					if (text) {
+						trigger();
 
-							if (text) {
-								setState({
-									open: true,
-									text: "Copied",
-								});
-
-								if (!originalDefaultPrevented) {
-									copyToClipboard(text);
-								}
-							}
-						}}
-						size={"sm"}
-						{...props}
-						{...innerProps}
-					/>
+						if (!originalDefaultPrevented) {
+							copyToClipboard(text);
+						}
+					}
+				}}
+				render={(innerProps) => (
+					<Button variant="ghost" size={"sm"} {...props} {...innerProps} />
 				)}
 			/>
-			<TooltipContent>{state.text}</TooltipContent>
+			<TooltipContent>{text}</TooltipContent>
 		</Tooltip>
 	);
 };
