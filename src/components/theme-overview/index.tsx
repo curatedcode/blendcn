@@ -4,7 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "#/components/ui/tabs";
 
 export function ThemeOverview() {
 	return (
-		<Tabs orientation="horizontal" className="gap-3">
+		<Tabs defaultValue="theme" orientation="horizontal" className="gap-3">
 			<div className="w-full border-b border-border">
 				<TabsList variant={"line"}>
 					<TabsTrigger value="theme" className="text-base">
