@@ -11,3 +11,19 @@ export function composeRefs<T>(...refs: React.Ref<T>[]): React.RefCallback<T> {
 		});
 	};
 }
+
+const features = {
+	studio: false,
+};
+
+export type Feature = keyof typeof features;
+
+export function isFeatureEnabled(feature: Feature) {
+	const params = new URLSearchParams(window.location.search);
+
+	if (params.get(feature) === "true") {
+		return true;
+	}
+
+	return features[feature];
+}

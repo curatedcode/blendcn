@@ -336,8 +336,8 @@ function RootLayout() {
 				<Scripts />
 				<ThemeProvider>
 					<main>
-						<Outlet />
 						<Toaster />
+						<Outlet />
 					</main>
 				</ThemeProvider>
 				<TanStackDevtools

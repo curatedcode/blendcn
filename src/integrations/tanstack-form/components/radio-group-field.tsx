@@ -15,7 +15,7 @@ type RadioGroupFieldProps = {
 	items: { value: string; label: string }[];
 } & Omit<
 	ComponentProps<typeof RadioGroup>,
-	"name" | "value" | "defaultValue" | "onChange" | "onBlur"
+	"name" | "value" | "defaultValue"
 > & {
 		label: string;
 		description?: string;
@@ -46,8 +46,13 @@ export function RadioGroupField({
 				{...props}
 				id={id}
 				name={field.name}
-				defaultValue={field.state.value}
-				onBlur={field.handleBlur}
+				value={field.state.value}
+				onBlur={(e) => {
+					if (props.onBlur) {
+						props.onBlur(e);
+					}
+					field.handleBlur();
+				}}
 				onValueChange={(v) => field.handleChange(v)}
 				aria-invalid={isInvalid}
 				aria-describedby={
