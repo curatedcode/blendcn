@@ -41,7 +41,6 @@ function RouteComponent() {
 							</div>
 							<ThemeOverview />
 						</div>
-						{/* <ColorMappingSection /> */}
 					</div>
 				</div>
 			</div>
